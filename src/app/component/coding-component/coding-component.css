@@ -1,0 +1,140 @@
+:root {
+  --editor-bg: #1e1e1e;
+  --sidebar-bg: #ffffff;
+  --hr-green: #00b050;
+  --hr-blue: #067ea4;
+  --border-color: #d1d9e0;
+  --text-main: #39494e;
+}
+
+/* Layout Setup */
+.hr-workspace {
+  display: flex;
+  height: 100vh;
+  background-color: #f3f7f7;
+  overflow: hidden;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Problem Sidebar */
+.problem-container {
+  flex: 0 0 40%;
+  background: var(--sidebar-bg);
+  border-right: 1px solid var(--border-color);
+  overflow-y: auto;
+  padding: 2rem;
+}
+
+.problem-header h2 {
+  font-size: 1.5rem;
+  color: var(--text-main);
+  margin-bottom: 0.5rem;
+}
+
+.difficulty-tag {
+  color: #f59e0b;
+  font-weight: bold;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+}
+
+.code-block {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  padding: 10px;
+  border-radius: 4px;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 0.9rem;
+}
+
+/* Editor Area */
+.editor-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+}
+
+.editor-toolbar {
+  background: #f3f7f7;
+  padding: 10px 20px;
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  justify-content: space-between;
+}
+
+.code-area {
+  flex: 1;
+  background: var(--editor-bg);
+}
+
+.code-area textarea {
+  width: 100%;
+  height: 100%;
+  background: var(--editor-bg);
+  color: #070606;
+  padding: 20px;
+  border: none;
+  font-family: 'Consolas', 'Monaco', monospace;
+  font-size: 1rem;
+  resize: none;
+  outline: none;
+}
+
+/* Action Bar */
+.action-bar {
+  padding: 15px 20px;
+  border-top: 1px solid var(--border-color);
+  background: #fff;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.btn-run, .btn-submit {
+  padding: 8px 24px;
+  border-radius: 4px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+}
+
+.btn-run { background: #e2e8f0; color: #475569; }
+.btn-submit { background: var(--hr-green); color: white; }
+
+/* Results Section */
+.results-panel {
+  height: 300px;
+  border-top: 2px solid var(--border-color);
+  overflow-y: auto;
+  background: #fff;
+}
+
+.result-card {
+  margin: 15px;
+  padding: 15px;
+  border-left: 5px solid #cbd5e1;
+  background: #f8fafc;
+}
+
+.result-card.success { border-color: var(--hr-green); background: #f0fdf4; }
+.result-card.fail { border-color: #ef4444; background: #fef2f2; }
+
+.output-comparison {
+  display: flex;
+  gap: 20px;
+  margin-top: 10px;
+}
+
+.out-box { flex: 1; }
+.out-box label { font-size: 0.75rem; font-weight: bold; color: #64748b; }
+.out-box pre { background: #fff; border: 1px solid #e2e8f0; padding: 8px; margin-top: 5px; }
+
+.marks-pill {
+  background: #334155;
+  color: white;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  margin-left: 10px;
+}

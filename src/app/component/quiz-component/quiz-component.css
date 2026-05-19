@@ -1,0 +1,93 @@
+.quiz-container {
+  max-width: 800px;
+  margin: 2rem auto;
+  font-family: 'Inter', sans-serif;
+  padding: 0 1rem;
+}
+
+.quiz-card {
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+  border: 1px solid #e5e7eb;
+}
+
+.question-number {
+  color: #6366f1;
+  font-weight: 700;
+  font-size: 0.875rem;
+  text-transform: uppercase;
+}
+
+.question-text {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-top: 0.5rem;
+  color: #1f2937;
+}
+
+.options-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+/* Hide the default radio circle */
+.hidden-radio {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.custom-option {
+  display: block;
+  padding: 1rem;
+  border: 2px solid #e5e7eb;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  background: #f9fafb;
+}
+
+.option-label:hover .custom-option {
+  border-color: #6366f1;
+  background: #f5f3ff;
+}
+
+/* Style for when the radio is checked */
+.hidden-radio:checked + .custom-option {
+  border-color: #6366f1;
+  background: #6366f1;
+  color: white;
+  font-weight: 600;
+}
+
+.submit-btn {
+  background: #6366f1;
+  color: white;
+  padding: 0.75rem 2rem;
+  border-radius: 8px;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  width: 100%;
+  transition: background 0.3s;
+}
+
+.submit-btn:hover {
+  background: #4f46e5;
+}
+
+.result-card {
+  margin-top: 2rem;
+  padding: 2rem;
+  text-align: center;
+  border-radius: 12px;
+}
+
+.result-card.passed { background: #dcfce7; color: #166534; }
+.result-card.failed { background: #fee2e2; color: #991b1b; }

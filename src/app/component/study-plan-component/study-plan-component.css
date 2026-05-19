@@ -1,0 +1,228 @@
+/* ================= GLOBAL VARIABLES & RESET ================= */
+:root {
+  --primary: #1e40af;       /* Deep High-Contrast Blue */
+  --primary-glow: rgba(37, 99, 235, 0.4);
+  --accent: #2563eb;        /* Bright Action Blue */
+  --bg-page: #f8fafc;       /* Clean Light Gray */
+  --surface: #ffffff;       /* Pure White Card Background */
+  --text-dark: #0f172a;     /* Bold Heading Black */
+  --text-main: #334155;     /* Readable Slate Gray */
+  --border-bold: #cbd5e1;   /* Defined Gray Borders */
+  --border-hover: #94a3b8;
+}
+
+.study-plan-container {
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 0 20px;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  color: var(--text-main);
+}
+
+/* ================= HEADER SECTION ================= */
+.planner-header {
+  margin-bottom: 32px;
+  text-align: left;
+}
+
+.planner-header h2 {
+  font-size: 2.25rem;
+  font-weight: 800;
+  color: var(--text-dark);
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  color: var(--text-main);
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+
+/* ================= SELECTION CARD ================= */
+.selection-card {
+  background: var(--surface);
+  padding: 32px;
+  border-radius: 16px;
+  border: 2px solid var(--border-bold);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  margin-bottom: 40px;
+}
+
+.input-group label {
+  display: block;
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  color: var(--text-dark);
+  margin-bottom: 12px;
+}
+
+.control-row {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.custom-select {
+  flex: 1;
+  min-width: 280px;
+  padding: 14px 18px;
+  border-radius: 12px;
+  border: 2px solid var(--border-bold);
+  background: #f1f5f9;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-dark);
+  cursor: pointer;
+  outline: none;
+  transition: all 0.2s;
+}
+
+.custom-select:focus {
+  border-color: var(--accent);
+  background: white;
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15);
+}
+
+/* GENERATE PLAN BUTTON */
+.generate-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--primary);
+  color: #cc3c3c !important;
+  border: none;
+  padding: 14px 32px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 4px 10px rgba(30, 64, 175, 0.3);
+}
+
+.generate-btn:hover {
+  background: #1e3a8a;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(30, 64, 175, 0.4);
+}
+
+/* ================= PLAN GRID ================= */
+.plan-section {
+  animation: fadeIn 0.5s ease-in;
+}
+
+.plan-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  padding-bottom: 12px;
+  border-bottom: 3px solid var(--primary);
+}
+
+.plan-header h3 {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--text-dark);
+}
+
+.plan-meta {
+  background: var(--primary);
+  color: white;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.plan-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+  gap: 24px;
+}
+
+/* ================= DAY CARD ================= */
+.day-card {
+  display: flex;
+  background: var(--surface);
+  border: 2px solid var(--border-bold);
+  border-radius: 16px;
+  overflow: hidden;
+  transition: all 0.25s ease;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+.day-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 20px rgba(0, 0, 0, 0.1);
+}
+
+.day-number {
+  background-color: var(--primary);
+  color: rgb(135, 37, 37);
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  writing-mode: vertical-lr;
+  transform: rotate(180deg);
+  min-width: 60px;
+}
+
+.day-content {
+  padding: 24px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.day-content h4 {
+  margin: 0 0 20px 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  line-height: 1.5;
+}
+
+/* GENERATE NOTES BUTTON */
+.notes-btn {
+  background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+  color: #ffffff !important;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s;
+  box-shadow: 0 4px 6px var(--primary-glow);
+  width: fit-content;
+}
+
+.notes-btn:hover {
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  transform: scale(1.03);
+  box-shadow: 0 6px 15px var(--primary-glow);
+}
+
+/* ================= UTILS & ANIMATION ================= */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 768px) {
+  .plan-grid { grid-template-columns: 1fr; }
+  .control-row { flex-direction: column; align-items: stretch; }
+  .study-plan-container { padding: 20px; }
+  .day-number { writing-mode: horizontal-tb; transform: none; padding: 10px; }
+  .day-card { flex-direction: column; }
+}

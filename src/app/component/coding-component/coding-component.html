@@ -1,0 +1,124 @@
+<div class="hr-workspace">
+  <!-- LEFT COLUMN: Problem Description -->
+  <aside class="problem-container">
+    <header class="problem-header">
+      @for (code of courseservice.codingproblem(); track $index) {
+        <h2>{{ code.title }}</h2>
+        <div class="difficulty-tag">Medium</div>
+      }
+    </header>
+
+    <div class="problem-details">
+      @for (code of courseservice.codingproblem(); track $index) {
+        <section class="description">
+          <h3>Problem Statement</h3>
+          <p>{{ code.problemStatement }}</p>
+        </section>
+
+        <section class="formats">
+          <div class="format-group">
+            <h4>Input Format</h4>
+            <p>{{ code.inputFormat }}</p>
+          </div>
+          <div class="format-group">
+            <h4>Output Format</h4>
+            <p>{{ code.outputFormat }}</p>
+          </div>
+        </section>
+
+        <section class="samples">
+          <div class="sample-grid">
+            <div class="sample-item">
+              <h4>Sample Inputs</h4>
+              @for (input of code.sampleInputs ?? []; track $index) {
+                <pre class="code-block">Input {{$index + 1}}: {{ input }}</pre>
+              }
+            </div>
+            <div class="sample-item">
+              <h4>Sample Outputs</h4>
+              @for (output of code.sampleOutputs ?? []; track $index) {
+                <pre class="code-block">Output {{$index + 1}}: {{ output }}</pre>
+              }
+            </div>
+          </div>
+        </section>
+      }
+    </div>
+  </aside>
+
+  <!-- RIGHT COLUMN: Editor & Results -->
+  <main class="editor-container">
+    <div class="editor-toolbar">
+      <div class="lang-selector">
+        <label>Language:</label>
+        <select (change)="codingservice.Language.set($any($event.target).value)">
+          <option value="">Select Language</option>
+          <option value="c++">C++</option>
+          <option value="java">Java</option>
+          <option value="python">Python</option>
+        </select>
+      </div>
+      <button class="btn-reset" (click)="codingservice.Reset()">Reset</button>
+    </div>
+
+    <div class="code-area">
+      <textarea
+        spellcheck="false"
+        placeholder="// Write your code here..."
+        (input)="codingservice.Code.set($any($event.target).value)">
+      </textarea>
+    </div>
+
+    <div class="action-bar">
+      <button class="btn-run" (click)="ShowAnswer()">Run Tests</button>
+      <button class="btn-submit" (click)="ShowAnswer()">Submit Code</button>
+    </div>
+
+    <!-- Result Overlay/Section -->
+    @if (codingservice.CodeAnswer().length > 0) {
+      <div class="results-panel">
+        <div class="results-header">
+          <h3>Test Results</h3>
+        </div>
+        <div class="results-body">
+          @for (res of codingservice.CodeAnswer(); track $index) {
+            <div class="result-card" [class.success]="res.isCorrect" [class.fail]="!res.isCorrect">
+              <div class="result-status">
+                <span class="status-icon">{{ res.isCorrect ? '✓' : '✗' }}</span>
+                <strong>{{ res.isCorrect ? 'Accepted' : 'Wrong Answer' }}</strong>
+                <span class="marks-pill">Score: {{ res.marks }}</span>
+              </div>
+              
+              <div class="output-comparison">
+                <div class="out-box">
+                  <label>Your Output</label>
+                  <pre>{{ res.output }}</pre>
+                </div>
+                <div class="out-box">
+                  <label>Expected</label>
+                  <pre>{{ res.expectedOutput }}</pre>
+                </div>
+              </div>
+
+              @if (res. errors && res. errors.length > 0) {
+                <div class="error-log">
+                  <h4>Compiler errors</h4>
+                  @for (err of res.errors; track $index) {
+                    <code>{{ err }}</code>
+                  }
+                </div>
+              }
+
+
+                <div>
+                  <label>feedback</label>
+                  <pre>{{ res.feedback }}</pre>
+                </div>
+              
+            </div>
+          }
+        </div>
+      </div>
+    }
+  </main>
+</div>

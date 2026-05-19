@@ -1,0 +1,128 @@
+<div class="notes-container">
+
+  @if (studyplanservice.DayPlan(); as dayplan) {
+
+    <div class="notes-header">
+    
+
+      <div class="day-badge">
+        Day {{dayplan.dayNumber}}
+      </div>
+    </div>
+
+    <div class="notes-card">
+
+      <h1 class="notes-title">
+        {{dayplan.title}}
+      </h1>
+
+
+      <div class="divider"></div>
+
+      
+
+      <div class="notes-content">
+        <label>Study Material & Guidance</label>
+        <br/>
+  <br/>
+            <button class="complete-btn" (click)="studyplanservice.GotToDayWiseQuiz(dayplan.dayNumber,dayplan.title,dayplan.notes)">  {{dayplan.title}}  quiz</button>
+    <!-- @for (
+        question of courseservice.CodingQuestion();
+        track $index;
+        let i = $index
+      )-->
+        
+   <button
+  class="complete-btn"
+  (click)="courseservice.DayWiseCoding(dayplan.dayNumber,dayplan.title)">
+
+  {{dayplan.title}}    Coding Question
+</button>
+              <br/>
+                <br/>
+        <p>{{dayplan.notes}}</p>
+      </div>
+
+      <div class="action-footer">
+
+        
+    
+   
+      
+      </div>
+
+    </div>
+
+    <!-- FOOTER MOVED INSIDE -->
+
+    <div class="notes-footer">
+
+      <span class="read-time">
+        Read time: 5 mins
+      </span>
+
+      <button class="expand-link"
+              (click)="speak(dayplan.notes)">
+
+        🔊 Listen to Notes
+
+      </button>
+
+      <div class="footer-btns">
+
+        <div class="global-tts">
+
+          <label for="voice">
+            Voice Selection:
+          </label>
+
+          <select id="voice"
+                  [(ngModel)]="selectedVoice">
+
+            @for (voice of voices; track voice.name) {
+
+              <option [ngValue]="voice">
+
+                {{ voice.name }}
+                ({{ voice.lang }})
+
+              </option>
+
+            } @empty {
+
+              <option disabled>
+                Loading voices...
+              </option>
+
+            }
+
+          </select>
+
+          <button class="expand-link"
+                  (click)="stop()">
+
+            Stop All Audio
+
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  } @else {
+
+    <div class="loading-state">
+
+      <div class="spinner"></div>
+
+      <p>
+        Generating your custom notes...
+      </p>
+
+    </div>
+
+  }
+
+</div>

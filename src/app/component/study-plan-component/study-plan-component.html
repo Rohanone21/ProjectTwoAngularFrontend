@@ -1,0 +1,51 @@
+<div class="study-plan-container">
+  <header class="planner-header">
+    <h2>📅 Smart Study Planner</h2>
+    <p class="subtitle">Select your timeline and generate a custom roadmap.</p>
+  </header>
+
+  <div class="selection-card">
+    <div class="input-group">
+      <label>Preparation Timeline</label>
+      <div class="control-row">
+        <select class="custom-select" (change)="studyplanservice.Days.set($any($event.target).value)">
+          <option value="">Select Days </option>
+          <option value="5">5 Days (Standard)</option>
+          <option value="10">10 Days (Deep Dive)</option>
+          <option value="15">15 Days (Accelerated)</option>
+          <option value="20">20 Days (Comprehensive)</option>
+          <option value="25">25 Days (Mastery)</option>
+          <option value="30">30 Days (Full Course)</option>
+        </select>
+        <button class="generate-btn" (click)="ShowPlan()">
+          <span>Generate Plan</span>
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  @if(studyplanservice.Plan()){
+    <div class="plan-section">
+      <div class="plan-header">
+        <h3>Generated Study Plan</h3>
+        <span class="plan-meta">{{studyplanservice.Plan()?.days?.length}} Days Scheduled</span>
+      </div>
+
+      <!-- The Grid Container -->
+      <div class="plan-grid">
+        @for(day of studyplanservice.Plan()?.days; track $index){
+          <div class="day-card">
+            <div class="day-number">Day {{day.dayNumber}}</div>
+            <div class="day-content">
+              <h4>{{day.title}}</h4>
+              <button class="notes-btn" (click)="studyplanservice.ShowDayWiseNote(courseservice.CurrentCourseId(), day.dayNumber, day.title)">
+                Generate Notes
+              </button>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  }
+</div>

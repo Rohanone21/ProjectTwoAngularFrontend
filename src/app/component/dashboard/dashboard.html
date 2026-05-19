@@ -1,0 +1,73 @@
+<div class="dashboard-container">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <h2 class="logo">LearnSmart</h2>
+
+    <ul>
+      <li class="active">🏠 Dashboard</li>
+      <li>📚 My Courses</li>
+      <li>📝 Assignments</li>
+      <li>📊 Progress</li>
+      <li>⚙️ Settings</li>
+    </ul>
+
+  
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+
+    <!-- Top Bar -->
+    <div class="topbar">
+      <h2>Welcome, {{ user?.name || 'Student' }} 👋</h2>
+      <span>{{ user?.email }}</span>
+      <div class="courses-section">
+       <button (click)="logout()">Logout</button>
+       </div>
+    </div>
+
+    <!-- Cards -->
+    <div class="cards">
+
+      <div class="card">
+        <h3>📚 Courses</h3>
+        <p>5 Enrolled</p>
+      </div>
+
+      <div class="card">
+        <h3>📝 Assignments</h3>
+        <p>2 Pending</p>
+      </div>
+
+      <div class="card">
+        <h3>📊 Progress</h3>
+        <p>75% Completed</p>
+      </div>
+
+    </div>
+
+    <!-- Course Section -->
+    <div class="courses-section">
+      <h3>Continue Learning</h3>
+
+      <div class="course-list">
+        <div class="course-card">
+          <h4>Angular Development</h4>
+          <p>Progress: 60%</p>
+        </div>
+
+        <div class="course-card">
+          <h4>.NET Web API</h4>
+          <p>Progress: 40%</p>
+        </div>
+
+        <div class="course-card">
+          <h4>Machine Learning</h4>
+          <p>Progress: 20%</p>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>

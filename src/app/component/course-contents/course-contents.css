@@ -1,0 +1,421 @@
+:root {
+  --primary: #2563eb;
+  --bg-color: #f1f5f9;
+  --text-main: #1e293b;
+  --text-muted: #64748b;
+  --card-bg: #ffffff;
+}
+
+/* ================= MAIN CONTAINER ================= */
+
+.notes-container {
+  padding: 60px 20px;
+  background-color: var(--bg-color);
+  min-height: 100vh;
+  font-family: 'Inter', sans-serif;
+}
+
+/* ================= HEADER ================= */
+
+.page-header {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.page-header h2 {
+  font-size: 2.5rem;
+  color: var(--text-main);
+  margin-bottom: 10px;
+}
+
+.page-header p {
+  color: var(--text-muted);
+  font-size: 1rem;
+}
+
+/* ================= CARD ================= */
+
+.notes-card {
+  background: var(--card-bg);
+  border-radius: 22px;
+  margin-bottom: 35px;
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+
+  box-shadow:
+    0 10px 25px rgba(0,0,0,0.06);
+
+  transition: 0.3s ease;
+  position: relative;
+}
+
+.notes-card:hover {
+  transform: translateY(-5px);
+
+  box-shadow:
+    0 20px 40px rgba(0,0,0,0.08);
+}
+
+.notes-card::before {
+  content: '';
+
+  position: absolute;
+
+  top: 0;
+  left: 0;
+
+  width: 7px;
+  height: 100%;
+
+  background: linear-gradient(
+    to bottom,
+    #2563eb,
+    #3b82f6
+  );
+}
+
+/* ================= HEADER ================= */
+
+.notes-header {
+  padding: 30px;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 20px;
+}
+
+.id-badge {
+  background: #dbeafe;
+  color: #1d4ed8;
+
+  width: fit-content;
+
+  padding: 6px 14px;
+
+  border-radius: 999px;
+
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.header-main {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.category-badge {
+  background: #eff6ff;
+  color: #2563eb;
+
+  padding: 6px 14px;
+
+  border-radius: 999px;
+
+  width: fit-content;
+
+  font-size: 0.8rem;
+  font-weight: 700;
+
+  text-transform: uppercase;
+}
+
+.course-title {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--text-main);
+
+  margin: 0;
+}
+
+/* ================= BUTTON GRID ================= */
+
+.action-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(auto-fit, minmax(220px, 1fr));
+
+  gap: 18px;
+
+  margin-top: 10px;
+}
+
+/* ================= COMMON BUTTON STYLE ================= */
+
+.action-grid button {
+  border: none;
+  outline: none;
+
+  padding: 16px 18px;
+
+  border-radius: 16px;
+
+  color: white;
+
+  font-size: 0.95rem;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition: all 0.25s ease;
+
+  min-height: 60px;
+
+  box-shadow:
+    0 8px 18px rgba(0,0,0,0.08);
+}
+
+.action-grid button:hover {
+  transform: translateY(-4px) scale(1.02);
+}
+
+/* ================= BUTTON COLORS ================= */
+
+.action-grid button:nth-child(1) {
+  background: linear-gradient(
+    135deg,
+    #2563eb,
+    #3b82f6
+  );
+}
+
+.action-grid button:nth-child(2) {
+  background: linear-gradient(
+    135deg,
+    #7c3aed,
+    #8b5cf6
+  );
+}
+
+.action-grid button:nth-child(3) {
+  background: linear-gradient(
+    135deg,
+    #059669,
+    #10b981
+  );
+}
+
+.action-grid button:nth-child(4) {
+  background: linear-gradient(
+    135deg,
+    #ea580c,
+    #fb923c
+  );
+}
+
+.action-grid button:nth-child(5) {
+  background: linear-gradient(
+    135deg,
+    #ca8a04,
+    #eab308
+  );
+}
+
+.action-grid button:nth-child(6) {
+  background: linear-gradient(
+    135deg,
+    #dc2626,
+    #ef4444
+  );
+}
+
+/* ================= COPY BUTTON ================= */
+
+.copy-btn {
+  width: 52px;
+  height: 52px;
+
+  border-radius: 14px;
+
+  border: 1px solid #e2e8f0;
+
+  background: #f8fafc;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  cursor: pointer;
+
+  transition: 0.25s ease;
+
+  color: #475569;
+}
+
+.copy-btn:hover {
+  background: #2563eb;
+  color: white;
+
+  transform: translateY(-3px);
+}
+
+/* ================= NOTES BODY ================= */
+
+.notes-body {
+  padding: 0 30px 30px 30px;
+}
+
+.content-wrapper {
+  background: #f8fafc;
+
+  border-radius: 18px;
+
+  padding: 28px;
+
+  line-height: 1.9;
+
+  white-space: pre-wrap;
+
+  color: #334155;
+
+  border: 1px solid #e2e8f0;
+
+  max-height: 800px;
+
+  overflow-y: auto;
+}
+
+/* ================= FOOTER ================= */
+
+.notes-footer {
+  border-top: 1px solid #e2e8f0;
+
+  padding: 25px 30px;
+
+  display: flex;
+  flex-wrap: wrap;
+
+  justify-content: space-between;
+  align-items: center;
+
+  gap: 20px;
+}
+
+.read-time {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+/* ================= SPEAK BUTTON ================= */
+
+.expand-link {
+  border: none;
+
+  padding: 14px 24px;
+
+  border-radius: 14px;
+
+  background: linear-gradient(
+    135deg,
+    #2563eb,
+    #3b82f6
+  );
+
+  color: white;
+
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition: 0.25s ease;
+
+  box-shadow:
+    0 10px 20px rgba(37,99,235,0.2);
+}
+
+.expand-link:hover {
+  transform: translateY(-3px);
+
+  box-shadow:
+    0 16px 30px rgba(37,99,235,0.3);
+}
+
+/* ================= VOICE CONTROLS ================= */
+
+.global-tts {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  flex-wrap: wrap;
+}
+
+.global-tts label {
+  font-weight: 700;
+  color: #334155;
+}
+
+.global-tts select {
+  padding: 12px 14px;
+
+  border-radius: 12px;
+
+  border: 1px solid #cbd5e1;
+
+  background: white;
+
+  min-width: 250px;
+
+  outline: none;
+
+  font-size: 0.95rem;
+}
+
+/* ================= EMPTY STATE ================= */
+
+.empty-state {
+  text-align: center;
+
+  padding: 80px 20px;
+
+  background: white;
+
+  border-radius: 20px;
+
+  color: #64748b;
+
+  font-size: 1.1rem;
+
+  border: 1px dashed #cbd5e1;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 768px) {
+
+  .notes-container {
+    padding: 20px;
+  }
+
+  .course-title {
+    font-size: 1.5rem;
+  }
+
+  .action-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .action-grid button {
+    width: 100%;
+  }
+
+  .notes-footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .global-tts {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .global-tts select {
+    width: 100%;
+  }
+
+  .expand-link {
+    width: 100%;
+  }
+}

@@ -1,0 +1,223 @@
+<div class="coding-page">
+
+  <div class="top-section">
+
+    <h1 class="main-title">
+      💻 Company Wise Coding Questions
+    </h1>
+
+    <p class="subtitle">
+      Practice previous coding interview questions company-wise
+    </p>
+
+    <!-- COMPANY -->
+
+    <div class="form-group">
+
+      <label>Select Company</label>
+
+      <select
+        class="custom-select"
+        (change)="courseservice.CompanyName.set($any($event.target).value)">
+
+        <option value="" disabled selected>
+          Choose a company
+        </option>
+
+        <option value="Google">Google</option>
+
+        <option value="Microsoft">Microsoft</option>
+
+        <option value="Apple">Apple</option>
+
+        <option value="Amazon">Amazon</option>
+
+        <option value="Infosys">Infosys</option>
+
+        <option value="TCS">TCS</option>
+
+        <option value="Wipro">Wipro</option>
+
+        <option value="Capgemini">Capgemini</option>
+
+        <option value="Accenture">Accenture</option>
+
+      </select>
+
+    </div>
+
+    <!-- NUMBER OF QUESTIONS -->
+
+    <div class="form-group">
+
+      <label>Select Number of Questions</label>
+
+      <select
+        class="custom-select"
+        (change)="courseservice.numberOfQuestions.set(+$any($event.target).value)">
+
+        <option value="" disabled selected>
+          Select number of questions
+        </option>
+
+        <option value="5">5 Questions</option>
+
+        <option value="10">10 Questions</option>
+
+        <option value="15">15 Questions</option>
+
+      </select>
+
+    </div>
+
+    <!-- BUTTON -->
+
+    <button
+      class="generate-btn"
+      (click)="courseservice.ShowCodingQuestions(
+        courseservice.CompanyName(),
+        courseservice.Currenttitle(),
+        courseservice.numberOfQuestions()
+      )">
+
+      🚀 Generate Coding Questions
+
+    </button>
+
+  </div>
+
+  <!-- QUESTIONS -->
+
+  @if (courseservice.CodingQuestion().length > 0) {
+
+    <div class="questions-wrapper">
+
+      <h2 class="section-title">
+        📚 Generated Coding Questions
+      </h2>
+
+      @for (
+        question of courseservice.CodingQuestion();
+        track $index;
+        let i = $index
+      ) {
+
+        <div class="question-card">
+
+          <div class="question-top">
+
+            <div class="question-number">
+              Question {{i + 1}}
+            </div>
+
+            <div class="company-badge">
+              {{courseservice.CompanyName()}}
+            </div>
+
+          </div>
+
+          <h3 class="question-title">
+            {{question.title}}
+          </h3>
+
+          <div class="info-box">
+
+            <h4>📝 Problem Statement</h4>
+
+            <p>
+              {{question.problemStatement}}
+            </p>
+
+          </div>
+
+          <div class="format-grid">
+
+            <div class="format-card">
+
+              <h4>📥 Input Format</h4>
+
+              <p>
+                {{question.inputFormat}}
+              </p>
+
+            </div>
+
+            <div class="format-card">
+
+              <h4>📤 Output Format</h4>
+
+              <p>
+                {{question.outputFormat}}
+              </p>
+
+            </div>
+
+          </div>
+
+          <div class="constraint-box">
+
+            <h4>📌 Constraints</h4>
+
+            <p>
+              {{question.constraints}}
+            </p>
+
+          </div>
+
+          <!-- SAMPLE INPUTS -->
+
+          <div class="sample-section">
+
+            <h4>🧪 Sample Inputs</h4>
+
+            @for (
+              input of question.sampleInputs;
+              track $index
+            ) {
+
+              <div class="sample-box">
+                {{input}}
+              </div>
+
+            }
+
+          </div>
+
+          <!-- SAMPLE OUTPUTS -->
+
+          <div class="sample-section">
+
+            <h4>✅ Sample Outputs</h4>
+
+            @for (
+              output of question.sampleOutputs;
+              track $index
+            ) {
+
+              <div class="sample-box output-box">
+                {{output}}
+              </div>
+
+            }
+
+          </div>
+
+          <!-- SOLVE BUTTON -->
+<button
+  class="solve-btn"
+  (click)="courseservice.OpenCompanyCodingQuestion(question)">
+
+  🚀 Solve Question
+
+</button>
+        
+
+        </div>
+
+      }
+
+    </div>
+
+  }
+
+</div>

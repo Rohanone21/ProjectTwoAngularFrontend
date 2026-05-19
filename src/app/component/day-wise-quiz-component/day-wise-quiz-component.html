@@ -1,0 +1,84 @@
+<div class="quiz-wrapper">
+
+  <div class="quiz-header">
+    <h1>📘 Day Wise Quiz</h1>
+    <p>Test your understanding with MCQs</p>
+  </div>
+
+  <div class="quiz-list">
+
+    @for (quiz of studyplanservice.DailyQuiz(); track quiz; let quizIndex = $index) {
+
+      <div class="quiz-card">
+
+        <div class="question-number">
+          Question {{quizIndex + 1}}
+        </div>
+
+        <h2 class="question-text">
+          {{quiz.question}}
+        </h2>
+
+        <div class="options-container">
+
+          @for (option of quiz.options; track option) {
+
+            <div
+              class="option-box"
+
+              [class.correct-option]="selectedAnswers[quizIndex] === option && option === quiz.correctAnswer"
+
+              [class.wrong-option]="selectedAnswers[quizIndex] === option && option !== quiz.correctAnswer"
+
+              (click)="selectAnswer(quizIndex, option)">
+
+              <input
+                type="radio"
+                [name]="'question' + quizIndex"
+                [checked]="selectedAnswers[quizIndex] === option"
+              />
+
+              <label>
+                {{option}}
+              </label>
+
+            </div>
+
+          }
+
+        </div>
+
+        @if (selectedAnswers[quizIndex]) {
+
+          <div class="answer-box">
+
+            @if (selectedAnswers[quizIndex] === quiz.correctAnswer) {
+
+              <div class="correct-text">
+                ✅ Correct Answer
+              </div>
+
+            } @else {
+
+              <div class="wrong-text">
+                ❌ Wrong Answer
+              </div>
+
+              <div class="real-answer">
+                Correct Answer:
+                <strong>{{quiz.correctAnswer}}</strong>
+              </div>
+
+            }
+
+          </div>
+
+        }
+
+      </div>
+
+    }
+
+  </div>
+
+</div>

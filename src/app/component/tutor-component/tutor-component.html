@@ -1,0 +1,78 @@
+<div class="create-wrapper">
+
+  <div class="create-card">
+
+    <h2>📘 Create New Course</h2>
+
+    <!-- Title -->
+    <div class="form-group">
+      <label>Course Title</label>
+      <input
+        type="text"
+        [value]="TutorService.title()"
+        (input)="TutorService.title.set($any($event.target).value)"
+        placeholder="Enter course title"
+      />
+    </div>
+
+    <!-- Description -->
+    <div class="form-group">
+      <label>Description</label>
+      <textarea
+        [value]="TutorService.description()"
+        (input)="TutorService.description.set($any($event.target).value)"
+        placeholder="Enter course description">
+      </textarea>
+    </div>
+
+    <!-- Price -->
+    <div class="form-group">
+      <label>Price (₹)</label>
+      <input
+        type="number"
+        [value]="TutorService.price()"
+        (input)="TutorService.price.set(+$any($event.target).value)"
+        placeholder="Enter price"
+      />
+    </div>
+
+    <!-- Category -->
+    <div class="form-group">
+      <label>Category</label>
+      <input
+        type="text"
+        [value]="TutorService.category()"
+        (input)="TutorService.category.set($any($event.target).value)"
+        placeholder="Enter category"
+      />
+    </div>
+
+      
+       <div class="form-group">
+      <label>Topic</label>
+      <input
+        type="text"
+        [value]="TutorService.topic()"
+        (input)="TutorService.topic.set($any($event.target).value)"
+        placeholder="Enter topic Name"
+      />
+    </div>
+     <div class="form-group">
+      <label>keywords</label>
+      <input
+        type="text"
+        [value]="TutorService.keywords()"
+        (input)="TutorService.keywords.set($any($event.target).value)"
+        placeholder="Enter keywords"
+      />
+    </div>
+    <!-- Button -->
+    <button
+      class="btn create-btn"
+      (click)="TutorService.CreateCourse()">
+      🚀 Create Course
+    </button>
+
+  </div>
+
+</div>

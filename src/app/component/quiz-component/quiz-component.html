@@ -1,0 +1,51 @@
+<div class="quiz-container">
+  <h1 class="quiz-title">Course Assessment</h1>
+
+  @for(quiz of CourseServices.QuizData(); track $index; let qindex=$index) {
+    <div class="quiz-card">
+      <div class="question-header">
+        <span class="question-number">Question {{qindex + 1}}</span>
+        <p class="question-text">{{quiz.question}}</p>
+      </div>
+
+      <div class="options-grid">
+        @for(option of quiz.options; track $index) {
+          <label class="option-label">
+            <input 
+              type="radio" 
+              [name]="'q' + qindex" 
+              [value]="option"
+              (change)="CourseServices.CalculateScore(qindex, option, quiz.correctAnswer)"
+              class="hidden-radio"
+            />
+            <span class="custom-option">
+              {{option}}
+            </span>
+          </label>
+        }
+      </div>
+      
+      <!-- Optional: Hide the answer until the quiz is submitted for a better user experience -->
+      @if(CourseServices.Showscore()) {
+        <p class="correct-answer-reveal">Correct Answer: <strong>{{quiz.correctAnswer}}</strong></p>
+      }
+    </div>
+  }
+
+  <div class="action-section">
+    <button class="submit-btn" (click)="CourseServices.ShowCount()">
+      Finish & Show Score
+    </button>
+
+    @if(CourseServices.Showscore()) {
+      <div class="result-card" [class.passed]="CourseServices.count() > 5" [class.failed]="CourseServices.count() <= 5">
+        <h3>Your Score: {{CourseServices.count()}} / {{CourseServices.QuizData().length}}</h3>
+        @if(CourseServices.count() > 5) {
+          <h2 class="status-text">🎉 PASSED TEST</h2>
+        } @else {
+          <h2 class="status-text">❌ FAILED TEST</h2>
+        }
+      </div>
+    }
+  </div>
+</div>

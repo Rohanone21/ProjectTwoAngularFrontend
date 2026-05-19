@@ -1,0 +1,58 @@
+<div class="chat-container">
+  <!-- Header -->
+  <header class="chat-header">
+    <div class="bot-info">
+      <span class="bot-avatar">🤖</span>
+      <div>
+        <h3>AI Doubt Solver</h3>
+        <span class="status-indicator">Online</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Chat History -->
+  <div class="chat-window" #scrollContainer>
+    @if (ChatsService.ChatAnswer().length === 0) {
+      <div class="empty-state">
+        <p>Hello! I'm your study assistant. Ask me anything to get started.</p>
+      </div>
+    }
+
+    @for(chat of ChatsService.ChatAnswer(); track $index) {
+      <!-- User Question -->
+      <div class="message user-message">
+        <div class="message-content">
+          <small>You</small>
+          <p>{{chat.question}}</p>
+        </div>
+      </div>
+
+      <!-- AI Response -->
+      <div class="message bot-message">
+        <div class="message-content">
+          <small>AI Assistant</small>
+           <p>{{chat.question}}</p>
+          <p>{{chat.answer}}</p>
+        </div>
+      </div>
+    }
+  </div>
+
+  <!-- Input Area -->
+  <div class="chat-input-area">
+    <div class="input-wrapper">
+      <input 
+        type="text"
+        placeholder="Type your doubt here..."
+        [value]="ChatsService.Questions()"
+        (input)="ChatsService.Questions.set($any($event.target).value)"
+        (keyup.enter)="ask()"
+      />
+      <button (click)="ask()" [disabled]="!ChatsService.Questions()">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+          <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+</div>
