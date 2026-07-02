@@ -1,0 +1,130 @@
+@defer (on timer(2s)) {
+<div class="interview-page">
+
+  <div #clickLoader class="click-loader-overlay">
+    <div class="loader-box">
+      <div class="main-spinner"></div>
+      <h2>Generating Questions...</h2>
+      <p>Please wait while AI is getting ready...</p>
+    </div>
+  </div>
+
+  <div class="hero">
+    <div class="hero-icon">🎯</div>
+    <h1>AI Mock Interview</h1>
+    <p>
+      Generate company-specific interview questions instantly
+    </p>
+  </div>
+
+  <div class="config-card">
+    <div class="topic-section">
+      <label>Selected Topic</label>
+      <div class="topic-box">
+        {{ courseservice.Currenttitle() }}
+      </div>
+    </div>
+
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Job Role</label>
+        <select (change)="courseservice.Role.set($any($event.target).value)">
+          <option value="">Select Role</option>
+          <option value="SDE">Software Development Engineer</option>
+          <option value="SWE">Software Engineer</option>
+          <option value="Backend Developer">Backend Developer</option>
+          <option value="Full Stack Developer">Full Stack Developer</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Company</label>
+        <select (change)="courseservice.Company.set($any($event.target).value)">
+          <option value="">Select Company</option>
+          <option value="Infosys">Infosys</option>
+          <option value="TCS">TCS</option>
+          <option value="Wipro">Wipro</option>
+          <option value="Capgemini">Capgemini</option>
+          <option value="Accenture">Accenture</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Questions</label>
+        <select (change)="courseservice.NumberOfQuestions.set(+$any($event.target).value)">
+          <option value="">Select Count</option>
+          <option value="2">2 Questions</option>
+          <option value="4">4 Questions</option>
+          <option value="6">6 Questions</option>
+          <option value="8">8 Questions</option>
+          <option value="10">10 Questions</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="button-section">
+      <button
+        class="generate-btn"
+        [disabled]="courseservice.InterviewLoading()"
+        (click)="courseservice.ShowInterViewQuestion(
+          courseservice.Currenttitle(),
+          courseservice.Role(),
+          courseservice.Company(),
+          courseservice.NumberOfQuestions()
+        ); clickLoader.classList.add('run-loading')">
+
+        @if (!courseservice.InterviewLoading()) {
+          Generate Interview Questions
+        }
+
+        @if (courseservice.InterviewLoading()) {
+          <span class="btn-spinner"></span>
+          Generating Questions...
+        }
+
+      </button>
+    </div>
+  </div>
+
+  @if (courseservice.InterviewLoading()) {
+    <div class="questions-section">
+      <h2>Generating Questions...</h2>
+      
+      <!-- @for (item of; track item) {
+      <div class="skeleton-card">
+        <div class="skeleton-badge"></div>
+        <div class="skeleton-line"></div>
+        <div class="skeleton-line"></div>
+        <div class="skeleton-line short"></div>
+      </div>
+      } -->
+    </div>
+  }
+
+  @if (courseservice.InterviewData().length > 0 && !courseservice.InterviewLoading()) {
+    <div class="questions-section">
+      <h2>Generated Interview Questions</h2>
+      @for (question of courseservice.InterviewData(); track question.questionNumber) {
+      <div class="question-card">
+        <div class="question-badge">
+          Question {{question.questionNumber}}
+        </div>
+        <div class="question-content">
+          {{question.question}}
+        </div>
+      </div>
+      }
+    </div>
+  }
+</div>
+}
+
+@placeholder {
+<div class="page-loader">
+  <div class="loader-box">
+    <div class="main-spinner"></div>
+    <h2>Preparing Interview Module...</h2>
+    <p>Please wait while AI is getting ready...</p>
+  </div>
+</div>
+}

@@ -5,8 +5,8 @@
   --accent: #2563eb;        /* Bright Action Blue */
   --bg-page: #f8fafc;       /* Clean Light Gray */
   --surface: #ffffff;       /* Pure White Card Background */
-  --text-dark: #0f172a;     /* Bold Heading Black */
-  --text-main: #334155;     /* Readable Slate Gray */
+  --text-dark: #0f172a;      /* Bold Heading Black */
+  --text-main: #334155;      /* Readable Slate Gray */
   --border-bold: #cbd5e1;   /* Defined Gray Borders */
   --border-hover: #94a3b8;
 }
@@ -225,4 +225,86 @@
   .study-plan-container { padding: 20px; }
   .day-number { writing-mode: horizontal-tb; transform: none; padding: 10px; }
   .day-card { flex-direction: column; }
+}
+
+/* =========================================================================
+   🆕 NEW ADAPTIVE LAYOUT LOADING ENGINES (HTML-only automated driver)
+   ========================================================================= */
+
+.click-loader-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.95);
+  z-index: 999999;
+  display: none;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Triggers overlay layer generation dynamically via template selectors */
+.click-loader-overlay.run-loading {
+  display: flex !important;
+  animation: timedAutoHideSequence 3.5s forwards ease-in-out;
+}
+
+.page-loader {
+  position: fixed;
+  inset: 0;
+  background: #f8fafc;
+  z-index: 999999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Inter', sans-serif;
+}
+
+.loader-box {
+  text-align: center;
+  max-width: 500px;
+  padding: 0 20px;
+}
+
+.main-spinner {
+  width: 80px;
+  height: 80px;
+  border: 7px solid #e2e8f0;
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spinPlannerEngine 1s linear infinite;
+  margin: 0 auto 24px auto;
+}
+
+.loader-box h2 {
+  color: var(--text-dark);
+  margin-bottom: 10px;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.loader-box p {
+  color: var(--text-main);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+@keyframes spinPlannerEngine {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Dictates interactive background blocking window configuration releases */
+@keyframes timedAutoHideSequence {
+  0% {
+    opacity: 1;
+    pointer-events: all;
+  }
+  85% {
+    opacity: 1;
+    pointer-events: all;
+  }
+  100% {
+    opacity: 0;
+    pointer-events: none;
+  }
 }

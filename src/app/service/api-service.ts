@@ -12,6 +12,7 @@ import { StudyPlanDay, StudyPlanDayResponse } from '../models/StudyPlanDay';
 import { DayWiseQuizResponse } from '../models/DayWiseQuiz';
 import { InterviewQuestionResponse } from '../models/InterviewQuestion';
 import { CompanyCodingQuestionResponse, DaywiseCodingQuestionResponse } from '../models/CompanyCodingQuestion';
+import { AssesmentResponse, AssessmentResultResponse, EvaluateResponse, FinalResultResponse, InterViewMailResponse, InterviewQuestionResponses, NotesSumarizeResponse, RevisionResponse, SubmitAssessmentResponse } from '../models/Assesment';
 
 @Injectable({
   providedIn: 'root',
@@ -93,6 +94,46 @@ DaywiseCodingInterviewQuestion(dayNumber:number,dayTitle:string):Observable<Dayw
 return this.http.post<DaywiseCodingQuestionResponse>(`${this.apiUrl}/study-day-coding`,{dayNumber,dayTitle});
 }
 
+GenerateAssessment(topic:string,mcqCount:number,codingCount:number):Observable<AssesmentResponse>{
+  return this.http.post<AssesmentResponse>(`${this.apiUrl}/assessment`,{topic,mcqCount,codingCount});
+}
 
-  
+
+SubmitAssessment(assessmentId:number,studentId:string,tutorId:string,
+  title:string,email:string,mcqs:{questionId:number,answer:string,correctAnswer:string}[],coding:{problem:string,code:string,language:string}[]):Observable<SubmitAssessmentResponse>{
+return this.http.post<SubmitAssessmentResponse>(`${this.apiUrl}/assessment/submit`,{assessmentId,studentId,tutorId,title,email,mcqs,coding});
+}
+
+AssessmentResult(tutorId:string):Observable<AssessmentResultResponse[]>{
+  return this.http.get<AssessmentResultResponse[]>(`${this.apiUrl}/tutor-results/${tutorId}`);
+}
+
+InterviewQuestion(topic:string,role:string,company:string,numberOfQuestions:number):Observable<InterviewQuestionResponses[]>{
+  return this.http.post<InterviewQuestionResponses[]>(`${this.apiUrl}/Question`,{
+    topic,role,company,numberOfQuestions
+  })
+}
+
+EvaulateAnswer(role:string,question:string,answer:string):Observable<EvaluateResponse>{
+  return this.http.post<EvaluateResponse>(`${this.apiUrl}/evaluate`,{
+  role,question,answer
+  });
+}
+
+FinalAnswer(email:string,role:string,  totalQuestions:number,results:EvaluateResponse[]):Observable<FinalResultResponse>{
+return this.http.post<FinalResultResponse>(`${this.apiUrl}/Final-result`,{email,role,totalQuestions,results})
+}
+
+
+InterViewMail(email:string,role:string,  totalQuestions:number,results:EvaluateResponse[]):Observable<InterViewMailResponse>{
+return this.http.post<InterViewMailResponse>(`${this.apiUrl}/Send-interview-result`,{email,role,totalQuestions,results});
+}
+
+NotesSummarizer(content:string):Observable<NotesSumarizeResponse>{
+  return this.http.post<NotesSumarizeResponse>(`${this.apiUrl}/Generate-notes-summary`,{content});
+}
+
+RevisionData(notes:string):Observable<RevisionResponse>{
+  return this.http.post<RevisionResponse>(`${this.apiUrl}/Generate-revision`,{notes});  
+}
 }

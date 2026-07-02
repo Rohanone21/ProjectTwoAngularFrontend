@@ -91,3 +91,85 @@
 
 .result-card.passed { background: #dcfce7; color: #166534; }
 .result-card.failed { background: #fee2e2; color: #991b1b; }
+
+
+/* =========================================================================
+   🆕 NEW FULLSCREEN LOAD ENGINE CODES (Preserves your complete architecture)
+   ========================================================================= */
+
+/* Base container setting for click overlay panel layers */
+.click-loader-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.95);
+  z-index: 999999;
+  display: none;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Activated class utility appended instantly by HTML layout actions */
+.click-loader-overlay.run-loading {
+  display: flex !important;
+  animation: timedClosureSequence 3.5s forwards ease-in-out;
+}
+
+/* Page placeholder loading layer layout styling definitions */
+.page-loader {
+  position: fixed;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.95);
+  z-index: 999999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Inter', sans-serif;
+}
+
+.loader-box {
+  text-align: center;
+}
+
+.main-spinner {
+  width: 80px;
+  height: 80px;
+  border: 7px solid #f3f4f6;
+  border-top-color: #6366f1;
+  border-radius: 50%;
+  animation: rotateLoaderEngine 1s linear infinite;
+  margin: 0 auto 20px auto;
+}
+
+.loader-box h2 {
+  color: #1f2937;
+  margin-bottom: 8px;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.loader-box p {
+  color: #6b7280;
+  font-size: 15px;
+}
+
+@keyframes rotateLoaderEngine {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Controls screen tracking overlay to drop away once calculation states refresh */
+@keyframes timedClosureSequence {
+  0% {
+    opacity: 1;
+    pointer-events: all;
+  }
+  85% {
+    opacity: 1;
+    pointer-events: all;
+  }
+  100% {
+    opacity: 0;
+    pointer-events: none;
+  }
+}

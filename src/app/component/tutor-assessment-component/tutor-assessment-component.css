@@ -1,0 +1,331 @@
+.assessment-page{
+    min-height:100vh;
+    background:#f5f7fc;
+    padding:40px;
+}
+
+/* Cards */
+
+.assessment-card,
+.results-card{
+
+    background:white;
+
+    border-radius:22px;
+
+    padding:35px;
+
+    margin-bottom:35px;
+
+    box-shadow:
+    0 12px 35px rgba(0,0,0,.08);
+}
+
+/* Header */
+
+.header{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.header h2{
+    font-size:32px;
+    margin-bottom:10px;
+}
+
+.header p{
+    color:#777;
+}
+
+/* Grid */
+
+.form-grid{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(250px,1fr));
+
+    gap:20px;
+}
+
+.input-box{
+    display:flex;
+    flex-direction:column;
+}
+
+.input-box label{
+
+    font-weight:600;
+
+    margin-bottom:10px;
+}
+
+.input-box select{
+
+    padding:15px;
+
+    border-radius:14px;
+
+    border:1px solid #ddd;
+
+    outline:none;
+
+    font-size:15px;
+}
+
+.input-box select:focus{
+    border-color:#5d6cfb;
+}
+
+/* Buttons */
+
+.generate-btn,
+.result-btn{
+
+    border:none;
+
+    cursor:pointer;
+
+    color:white;
+
+    font-weight:600;
+
+    border-radius:14px;
+
+    transition:.3s;
+
+    background:
+    linear-gradient(
+    135deg,
+    #5b7cfa,
+    #7a4df5
+    );
+}
+
+.generate-btn{
+
+    width:100%;
+
+    padding:16px;
+
+    margin-top:25px;
+}
+
+.result-btn{
+
+    padding:12px 24px;
+}
+
+.generate-btn:hover,
+.result-btn:hover{
+
+    transform:
+    translateY(-3px);
+}
+
+/* Result header */
+
+.result-header{
+
+    display:flex;
+
+    justify-content:
+    space-between;
+
+    align-items:center;
+
+    margin-bottom:25px;
+}
+
+/* Table */
+
+.table-wrapper{
+
+    overflow:auto;
+}
+
+table{
+
+    width:100%;
+
+    border-collapse:
+    collapse;
+}
+
+thead{
+
+    background:#eef2ff;
+}
+
+th{
+
+    padding:16px;
+
+    text-align:left;
+
+    font-size:14px;
+}
+
+td{
+
+    padding:16px;
+
+    border-bottom:
+    1px solid #eee;
+
+    font-size:14px;
+}
+
+tbody tr:hover{
+
+    background:#fafbff;
+}
+
+/* Score badges */
+
+.score{
+
+    padding:8px 14px;
+
+    border-radius:30px;
+
+    font-weight:600;
+}
+
+.total{
+
+    background:#d9f7e6;
+
+    color:#0c8b44;
+}
+
+.mcq{
+
+    background:#e7efff;
+
+    color:#3257d9;
+}
+
+.coding{
+
+    background:#fff1d9;
+
+    color:#d47d00;
+}
+
+.analysis{
+
+    max-width:250px;
+}
+
+/* Mobile */
+
+@media(max-width:768px){
+
+.assessment-page{
+padding:15px;
+}
+
+.assessment-card,
+.results-card{
+padding:20px;
+}
+
+.result-header{
+
+flex-direction:column;
+
+gap:15px;
+}
+
+table{
+
+font-size:12px;
+}
+
+}
+
+/* =========================================================================
+   🆕 AUTO-DISMISS ANIMATED LOADING SCREEN CODES
+   ========================================================================= */
+
+/* Base hidden state for the click layout controller */
+.click-loader-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.95);
+  z-index: 999999;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  font-family: system-ui, -apple-system, sans-serif;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Activated Animation Routine class triggered by click binding logic. 
+   Runs for 3 seconds, blocks interaction, then automatically vanishes */
+.click-loader-overlay.run-loading {
+  display: flex !important;
+  animation: timedLoadingCycle 3s forwards ease-in-out;
+}
+
+.page-loader {
+  position: fixed;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.95);
+  z-index: 999999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.loader-box {
+  text-align: center;
+}
+
+.main-spinner {
+  width: 75px;
+  height: 75px;
+  border: 6px solid #eef2ff;
+  border-top-color: #5b7cfa;
+  border-radius: 50%;
+  animation: spinLoader 1s linear infinite;
+  margin: 0 auto 20px auto;
+}
+
+.loader-box h2 {
+  color: #1e293b;
+  margin-bottom: 8px;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.loader-box p {
+  color: #64748b;
+  font-size: 15px;
+}
+
+@keyframes spinLoader {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Time Window Driver: Controls structural visibility over a set duration sequence */
+@keyframes timedLoadingCycle {
+  0% {
+    opacity: 1;
+    pointer-events: all;
+  }
+  85% {
+    opacity: 1;
+    pointer-events: all;
+  }
+  100% {
+    opacity: 0;
+    pointer-events: none;
+  }
+}

@@ -1,0 +1,223 @@
+.assessment-container{
+  max-width:1200px;
+  margin:auto;
+  padding:40px;
+  background:#f8fafc;
+  min-height:100vh;
+}
+
+.assessment-header{
+  text-align:center;
+  margin-bottom:40px;
+}
+
+.topic-card{
+  background:white;
+  padding:20px;
+  border-radius:20px;
+  margin-top:20px;
+  box-shadow:0 10px 20px rgba(0,0,0,.05);
+}
+
+.section-header{
+  display:flex;
+  justify-content:space-between;
+  margin:30px 0;
+}
+
+.count-badge{
+  background:#2563eb;
+  color:white;
+  padding:8px 15px;
+  border-radius:30px;
+}
+
+.mcq-card{
+  background:white;
+  padding:25px;
+  margin-bottom:25px;
+  border-radius:20px;
+  display:flex;
+  gap:20px;
+  box-shadow:0 5px 20px rgba(0,0,0,.05);
+}
+
+.question-number{
+  width:60px;
+  height:60px;
+  background:#2563eb;
+  color:white;
+  border-radius:50%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-weight:700;
+}
+
+.question-content{
+  flex:1;
+}
+
+.options-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px;
+  margin-top:20px;
+}
+
+.option{
+  padding:15px;
+  background:#f1f5f9;
+  border-radius:12px;
+  cursor:pointer;
+  display:flex;
+  gap:10px;
+  align-items:center;
+  transition:.3s;
+}
+
+.option:hover{
+  background:#dbeafe;
+}
+
+.option input{
+  transform:scale(1.2);
+}
+
+.coding-card{
+  background:white;
+  padding:30px;
+  border-radius:20px;
+  margin-bottom:30px;
+}
+
+.code-box{
+  width:100%;
+  margin-top:20px;
+  padding:20px;
+  border-radius:15px;
+  font-family:monospace;
+}
+
+.solve-btn{
+  background:#10b981;
+  color:white;
+  padding:14px 20px;
+  border:none;
+  border-radius:12px;
+  margin-top:20px;
+  cursor:pointer;
+}
+
+.submit-section{
+  text-align:center;
+  margin-top:40px;
+}
+
+.submit-btn{
+  padding:18px 50px;
+  font-size:18px;
+  background:#2563eb;
+  color:white;
+  border:none;
+  border-radius:16px;
+  cursor:pointer;
+}
+
+.empty-box{
+  text-align:center;
+  padding:100px;
+  font-size:22px;
+}
+
+.result-section {
+  text-align: center;
+  margin-top: 20px;
+}
+
+/* =========================================================================
+   🆕 NEW ADAPTIVE LAYOUT LOADER PORTS (Pure Sheet Architecture Config)
+   ========================================================================= */
+
+.page-initial-loader {
+  position: fixed;
+  inset: 0;
+  background: #f8fafc;
+  z-index: 999999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.click-loader-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.93);
+  backdrop-filter: blur(6px);
+  z-index: 999999;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Interception toggle rules driven declarative-side via click emitters */
+.click-loader-overlay.run-loading {
+  display: flex !important;
+  animation: cleanExitSequenceEffect 3.5s forwards ease-in-out;
+}
+
+.loader-inner-container {
+  text-align: center;
+  max-width: 500px;
+  padding: 0 24px;
+}
+
+.spinner-main {
+  width: 60px;
+  height: 60px;
+  border: 5px solid #e2e8f0;
+  border-top-color: #2563eb;
+  border-radius: 50%;
+  animation: spinCanvasItem 0.8s linear infinite;
+  margin: 0 auto 24px auto;
+}
+
+.spinner-action {
+  width: 64px;
+  height: 64px;
+  border: 5px solid #e2e8f0;
+  border-top-color: #10b981;
+  border-radius: 50%;
+  animation: spinCanvasItem 0.8s linear infinite;
+  margin: 0 auto 24px auto;
+}
+
+.loading-text {
+  font-size: 24px;
+  font-weight: 800;
+  color: #1e293b;
+  margin-bottom: 8px;
+}
+
+.loading-desc {
+  font-size: 15px;
+  color: #64748b;
+  line-height: 1.5;
+}
+
+@keyframes spinCanvasItem {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes cleanExitSequenceEffect {
+  0%, 85% {
+    opacity: 1;
+    pointer-events: all;
+  }
+  100% {
+    opacity: 0;
+    pointer-events: none;
+  }
+}

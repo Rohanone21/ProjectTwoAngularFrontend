@@ -1,7 +1,15 @@
+@defer (on timer(2s)) {
 <div class="interview-page">
 
-  <div class="top-section">
+  <div #clickLoader class="click-loader-overlay">
+    <div class="loader-inner-container">
+      <div class="spinner"></div>
+      <div class="loading-text">Analyzing Company Trends...</div>
+      <div class="loading-desc">Scouring recent repositories and technical feedback loops to format questions...</div>
+    </div>
+  </div>
 
+  <div class="top-section">
     <h1 class="main-title">
       🎯  Interview Question Generator
     </h1>
@@ -10,121 +18,54 @@
       Generate company-wise interview questions with answers
     </p>
 
-    <!-- COMPANY -->
-
     <div class="form-group">
-
       <label>
         Select Company
       </label>
-
       <select
         class="custom-select"
         (change)="courseservice.CompanyName.set($any($event.target).value)">
-
         <option value="" disabled selected>
           Choose a company
         </option>
-
-        <option value="Google">
-          Google
-        </option>
-
-        <option value="Microsoft">
-          Microsoft
-        </option>
-
-        <option value="Apple">
-          Apple
-        </option>
-
-        <option value="Amazon">
-          Amazon
-        </option>
-
-        <option value="Infosys">
-          Infosys
-        </option>
-
-        <option value="TCS">
-          TCS
-        </option>
-
+        <option value="Google">Google</option>
+        <option value="Microsoft">Microsoft</option>
+        <option value="Apple">Apple</option>
+        <option value="Amazon">Amazon</option>
+        <option value="Infosys">Infosys</option>
+        <option value="TCS">TCS</option>
       </select>
-
     </div>
 
-    <!-- TOPIC -->
+    <div class="form-group"></div>
 
     <div class="form-group">
-
-    
-
-    </div>
-
-    <!-- NUMBER OF QUESTIONS -->
-
-    <div class="form-group">
-
       <label>
         Select Number of Questions
       </label>
-
       <select
         class="custom-select"
         (change)="courseservice.numberOfQuestions.set(+$any($event.target).value)">
-
         <option value="" disabled selected>
           Select no of questions
         </option>
-
-        <option value="5">
-          5 Questions
-        </option>
-
-        <option value="10">
-          10 Questions
-        </option>
-
-        <option value="15">
-          15 Questions
-        </option>
-
+        <option value="5">5 Questions</option>
+        <option value="10">10 Questions</option>
+        <option value="15">15 Questions</option>
       </select>
-
     </div>
-
-    <!-- BUTTON -->
 
     <button
       class="generate-btn"
-
-      (click)="courseservice.ShowQuestions(
-        courseservice.CompanyName(),
-        courseservice.Currenttitle(),
-        courseservice.numberOfQuestions()
-      )">
-
+      (click)="courseservice.ShowQuestions(courseservice.CompanyName(), courseservice.Currenttitle(), courseservice.numberOfQuestions()); clickLoader.classList.add('run-loading')">
       🚀 Generate Questions
-
     </button>
-
   </div>
 
-  <!-- QUESTIONS -->
-
   @if (courseservice.Questions().length > 0) {
-
     <div class="questions-wrapper">
-
-      @for (
-        question of courseservice.Questions();
-        track question;
-        let i = $index
-      ) {
-
+      @for (question of courseservice.Questions(); track question; let i = $index) {
         <div class="question-card">
-
           <div class="question-badge">
             Question {{i + 1}}
           </div>
@@ -138,23 +79,26 @@
           </h2>
 
           <div class="answer-box">
-
             <h3>
               ✅ Answer
             </h3>
-
             <p>
               {{question.answer}}
             </p>
-
           </div>
-
         </div>
-
       }
-
     </div>
-
   }
-
 </div>
+}
+
+@placeholder {
+<div class="page-initial-loader">
+  <div class="loader-inner-container">
+    <div class="spinner"></div>
+    <div class="loading-text">Booting Question Generator Workspace...</div>
+    <div class="loading-desc">Setting up structural metrics, company data channels, and environment profiles...</div>
+  </div>
+</div>
+}

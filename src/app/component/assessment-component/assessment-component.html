@@ -1,0 +1,178 @@
+@defer (on timer(2s)) {
+<div class="assessment-container">
+
+    <div #clickLoader class="click-loader-overlay">
+        <div class="loader-inner-container">
+            <div class="spinner-action"></div>
+            <div class="loading-text">Processing Assessment Matrix...</div>
+            <div class="loading-desc">Validating multiple-choice coordinates, compiling telemetry indicators, and formatting result datasets...</div>
+        </div>
+    </div>
+
+    <div class="assessment-header">
+        <h1>
+            📝 Student Assessment
+        </h1>
+
+        @if(courseservice.AssesmentResult())
+        {
+        <div class="topic-card">
+            <span class="topic-label">
+                Course Topic
+            </span>
+            <h2>
+                {{courseservice.AssesmentResult()?.topic}}
+            </h2>
+        </div>
+        }
+    </div>
+
+    @if(courseservice.AssesmentResult())
+    {
+    <div class="section-header">
+        <h2>
+            📚 MCQ Assessment
+        </h2>
+        <span class="count-badge">
+            Total :
+            {{courseservice.AssesmentResult()?.mcqs?.length}}
+        </span>
+    </div>
+
+    @for(
+    mcq of courseservice.AssesmentResult()?.mcqs;
+    track $index;
+    let i=$index
+    )
+    {
+    <div class="mcq-card">
+        <div class="question-number">
+            Q{{i+1}}
+        </div>
+
+        <div class="question-content">
+            <h3>
+                {{mcq.question}}
+            </h3>
+
+            <div class="options-grid">
+                <label class="option">
+                    <input
+                    type="radio"
+                    [name]="'mcq_'+i"
+                    value="A"
+                    [checked]="mcqs.find(x=>x.questionId===i)?.answer==='A'"
+                    (change)="selectAnswer(i, 'A', mcq.correctAnswer)">
+                    {{mcq.optionA}}
+                </label>
+
+                <label class="option">
+                    <input
+                    type="radio"
+                    [name]="'mcq_'+i"
+                    value="B"
+                    [checked]="mcqs.find(x=>x.questionId===i)?.answer==='B'"
+                    (change)="selectAnswer(i, 'B', mcq.correctAnswer)">
+                    {{mcq.optionB}}
+                </label>
+
+                <label class="option">
+                    <input
+                    type="radio"
+                    [name]="'mcq_'+i"
+                    value="C"
+                    [checked]="mcqs.find(x=>x.questionId===i)?.answer==='C'"
+                    (change)="selectAnswer(i, 'C', mcq.correctAnswer)">
+                    {{mcq.optionC}}
+                </label>
+
+                <label class="option">
+                    <input
+                    type="radio"
+                    [name]="'mcq_'+i"
+                    value="D"
+                    [checked]="mcqs.find(x=>x.questionId===i)?.answer==='D'"
+                    (change)="selectAnswer(i, 'D', mcq.correctAnswer)">
+                    {{mcq.optionD}}
+                </label>
+            </div>
+        </div>
+    </div>
+    }
+
+    <div class="section-header coding-head">
+        <h2>
+            💻 Coding Assessment
+        </h2>
+    </div>
+
+    @for(coding of courseservice.AssesmentResult()?.codingQuestions; track $index)
+    {
+    <div class="coding-card">
+        <div class="coding-title">
+            🚀 {{coding.title}}
+        </div>
+
+        <div class="coding-body">
+            <p>
+                <b>Problem :</b>
+                {{coding.problemStatement}}
+            </p>
+
+            <div class="meta-grid">
+                <div>
+                    <b>Input :</b>
+                    {{coding.inputFormat}}
+                </div>
+                <div>
+                    <b>Output :</b>
+                    {{coding.outputFormat}}
+                </div>
+            </div>
+
+            <div class="constraint-box">
+                ⚡ Constraints :
+                {{coding.constraints}}
+            </div>
+
+            <button class="solve-btn" (click)="solveCoding(coding); clickLoader.classList.add('run-loading')">
+                🚀 Solve Coding Question
+            </button>
+        </div>
+    </div>
+    }
+
+    <div class="submit-section">
+        <button class="submit-btn" (click)="submitAssessment(); clickLoader.classList.add('run-loading')">
+            ✅ Submit Assessment
+        </button>
+    </div>
+    }
+    @else
+    {
+    <div class="empty-box">
+        📄 No assessment generated
+    </div>
+    }
+
+    @if(courseservice.ShowResult())
+    {
+    <div class="result-section">
+        <button class="solve-btn" (click)="courseservice.ShowResultComponent(); clickLoader.classList.add('run-loading')">
+            📊 Show Result
+        </button>
+    </div>
+    }
+
+</div>
+}
+
+@placeholder {
+<div class="page-initial-loader">
+    <div class="loader-inner-container">
+        <div class="spinner-main"></div>
+        <div class="loading-text">Assembling Testing Matrix...</div>
+        <div class="loading-desc">Setting up structural metrics components, caching environment constraints, and mapping validation libraries...</div>
+    </div>
+</div>
+}

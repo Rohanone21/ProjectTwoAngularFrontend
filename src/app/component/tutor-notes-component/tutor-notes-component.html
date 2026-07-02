@@ -1,0 +1,111 @@
+@defer (on timer(2s)) {
+<div class="notes-page">
+
+  <div #clickLoader class="click-loader-overlay">
+    <div class="loader-inner-container">
+      <div class="spinner-action"></div>
+      <div class="loading-text">Initializing Learning Portal...</div>
+      <div class="loading-desc">Assembling targeted context files, caching model parameters, and formatting real-time student tracking datasets...</div>
+    </div>
+  </div>
+
+  <div class="hero-section">
+    <h1>📘 Course Library</h1>
+    <p>Manage notes, learning material and assessments</p>
+  </div>
+
+  <section class="course-list">
+
+    @for(course of courseservice.ContentData(); track course.courseId){
+
+    <article class="course-card">
+
+      <div class="card-header">
+
+        <div class="course-info">
+
+          <div class="course-meta">
+            <span class="course-id">
+              #{{course.courseId}}
+            </span>
+
+            <span class="category">
+              {{course.category}}
+            </span>
+          </div>
+
+          <h2>{{course.title}}</h2>
+
+        </div>
+
+      </div>
+
+      <div class="action-section">
+
+        <button
+          class="primary-btn"
+          (click)="courseservice.GoToInterViewService(course.courseId); clickLoader.classList.add('run-loading')">
+          🎤 Mock Interview
+        </button>
+
+        <button
+          class="primary-btn"
+          (click)="courseservice.NewGoToAssessment(course.courseId); clickLoader.classList.add('run-loading')">
+          📝 Assessment
+        </button>
+
+        <button
+          class="primary-btn"
+          (click)="courseservice.ChatWithTutor(course.courseId); clickLoader.classList.add('run-loading')">
+          💬 Chat With Student
+        </button>
+
+      </div>
+
+      <div class="content-box">
+
+        <div class="course-content">
+          {{course.notes}}
+        </div>
+
+      </div>
+
+      <div class="card-footer">
+
+        <div class="footer-left">
+          ⏱ Estimated Read Time : 5 mins
+        </div>
+
+        <div class="footer-right">
+          Learning Material
+        </div>
+
+      </div>
+
+    </article>
+
+    }
+
+    @empty{
+
+    <div class="empty-state">
+      <h2>No Courses Available</h2>
+      <p>Add courses to start learning.</p>
+    </div>
+
+    }
+
+  </section>
+
+</div>
+}
+
+@placeholder {
+<div class="page-initial-loader">
+  <div class="loader-inner-container">
+    <div class="spinner-main"></div>
+    <div class="loading-text">Syncing Course Archives...</div>
+    <div class="loading-desc">Establishing secure database hooks, fetching textbook files, and mounting local rendering pipelines...</div>
+  </div>
+</div>
+}

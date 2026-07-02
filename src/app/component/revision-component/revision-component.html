@@ -1,0 +1,156 @@
+@defer (on timer(2s)) {
+<div class="revision-wrapper-view">
+
+  <div #clickLoader class="click-loader-overlay">
+    <div class="loader-content-box">
+      <div class="spinner-gear"></div>
+      <div class="loading-main-text">Processing Revision Matrix...</div>
+      <div class="loading-sub-text">Synthesizing semantic keys, preparing mind map streams, and framing structural complexity vectors...</div>
+    </div>
+  </div>
+
+  <div class="revision-header-panel">
+    <h1>🚀 Revision & Recall Studio</h1>
+    <p>Review comprehensive flash notes, test analytical code edge cases, and eliminate common technical mistakes.</p>
+  </div>
+
+  @for(revision of courseservice.RevisionData(); track $index){
+    
+    <div class="revision-container">
+      
+      <section class="revision-card-section">
+        <h2>📘 Quick Revision Summary</h2>
+        <p class="quick-rev-text">{{ revision.quickRevision }}</p>
+      </section>
+
+      <div class="split-diagram-grid">
+        @if(revision.mindMap) {
+          <div class="diagram-card">
+            <h3>🧠 Conceptual Mind Map</h3>
+            <pre class="schematic-data-box"><code>{{ revision.mindMap }}</code></pre>
+          </div>
+        }
+        @if(revision.flowChart) {
+          <div class="diagram-card">
+            <h3>📊 Architectural Flowchart</h3>
+            <pre class="schematic-data-box"><code>{{ revision.flowChart }}</code></pre>
+          </div>
+        }
+      </div>
+
+      <div class="split-data-grid">
+        <div class="bullet-card-panel">
+          <h3>📌 Key Takeaways</h3>
+          <ul>
+            @for(point of revision.importantPoints; track $index) {
+              <li>{{ point }}</li>
+            }
+          </ul>
+        </div>
+
+        <div class="bullet-card-panel">
+          <h3>🔑 Core Index Keywords</h3>
+          <div class="keywords-flex-box">
+            @for(word of revision.keywords; track $index) {
+              <span class="keyword-pill">#{{ word }}</span>
+            }
+          </div>
+        </div>
+      </div>
+
+      @if(revision.complexityTable && revision.complexityTable.length > 0) {
+        <section class="revision-card-section">
+          <h3>⏱ Big-O Complexity Parameters</h3>
+          <div class="table-responsive-wrapper">
+            <table class="metric-data-table">
+              <thead>
+                <tr>
+                  <th>Target Operation / Routine</th>
+                  <th>Asymptotic Notation Complexity</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for(row of revision.complexityTable; track $index) {
+                  <tr>
+                    <td><strong>{{ row.operation }}</strong></td>
+                    <td><code class="complexity-code-tag">{{ row.complexity }}</code></td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </section>
+      }
+
+      @if(revision.codingQuestions && revision.codingQuestions.length > 0) {
+        <section class="revision-card-section">
+          <h3>💻 Core Coding Interrogations</h3>
+          @for(item of revision.codingQuestions; track $index) {
+            <div class="qa-sub-block">
+              <div class="qa-question-title">⚠️ Challenge: {{ item.question }}</div>
+              <pre class="qa-solution-box"><code>{{ item.answer }}</code></pre>
+            </div>
+          }
+        </section>
+      }
+
+      @if(revision.interviewQuestions && revision.interviewQuestions.length > 0) {
+        <section class="revision-card-section">
+          <h3>🎤 Mock Interview Preparation</h3>
+          @for(item of revision.interviewQuestions; track $index) {
+            <div class="qa-sub-block">
+              <div class="qa-question-title">❓ Question: {{ item.question }}</div>
+              <div class="qa-plain-answer-text">{{ item.answer }}</div>
+            </div>
+          }
+        </section>
+      }
+
+      <div class="split-data-grid">
+        <div class="tips-panel-card">
+          <h3>💡 Efficient Revision Tips</h3>
+          <ul>
+            @for(tip of revision.revisionTips; track $index) {
+              <li>{{ tip }}</li>
+            }
+          </ul>
+        </div>
+
+        <div class="mistakes-panel-card">
+          <h3>❌ Common Pitfalls to Avoid</h3>
+          <ul>
+            @for(mistake of revision.commonMistakes; track $index) {
+              <li><strong>Avoid:</strong> {{ mistake }}</li>
+            }
+          </ul>
+        </div>
+      </div>
+
+      <div class="revision-action-footer">
+        <button 
+          class="refresh-matrix-btn"
+          (click)="clickLoader.classList.add('run-loading')">
+          🔄 Recalibrate Notes
+        </button>
+      </div>
+
+    </div>
+  } @empty {
+    <div class="empty-state-workspace">
+      <h2>No Revision Profiles Generated</h2>
+      <p>Submit learning resources to extract accelerated review material blueprints.</p>
+    </div>
+  }
+
+</div>
+}
+
+@placeholder {
+<div class="page-initial-loader">
+  <div class="loader-content-box">
+    <div class="spinner-main"></div>
+    <div class="loading-main-text">Staging Revision Environment...</div>
+    <div class="loading-sub-text">Configuring semantic text layers, mapping DOM containers, and establishing data model buffers...</div>
+  </div>
+</div>
+}

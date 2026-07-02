@@ -1,128 +1,150 @@
+@defer (on timer(2s)) {
 <div class="notes-container">
 
+  <div #clickLoader class="click-loader-overlay">
+    <div class="loader-wrapper">
+      <div class="spinner"></div>
+      <div class="loading-text">Redirecting to Evaluation Engine...</div>
+      <div class="loading-dots">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </div>
+
   @if (studyplanservice.DayPlan(); as dayplan) {
-
     <div class="notes-header">
-    
-
       <div class="day-badge">
-        Day {{dayplan.dayNumber}}
+        Day {{ dayplan.dayNumber }}
       </div>
     </div>
 
     <div class="notes-card">
-
       <h1 class="notes-title">
-        {{dayplan.title}}
+        {{ dayplan.title }}
       </h1>
-
-
       <div class="divider"></div>
-
-      
-
       <div class="notes-content">
-        <label>Study Material & Guidance</label>
-        <br/>
-  <br/>
-            <button class="complete-btn" (click)="studyplanservice.GotToDayWiseQuiz(dayplan.dayNumber,dayplan.title,dayplan.notes)">  {{dayplan.title}}  quiz</button>
-    <!-- @for (
-        question of courseservice.CodingQuestion();
-        track $index;
-        let i = $index
-      )-->
-        
-   <button
-  class="complete-btn"
-  (click)="courseservice.DayWiseCoding(dayplan.dayNumber,dayplan.title)">
+        <label>
+          Study Material & Guidance
+        </label>
+        <br />
+        <br />
 
-  {{dayplan.title}}    Coding Question
-</button>
-              <br/>
-                <br/>
-        <p>{{dayplan.notes}}</p>
-      </div>
-
-      <div class="action-footer">
-
-        
-    
-   
-      
-      </div>
-
-    </div>
-
-    <!-- FOOTER MOVED INSIDE -->
-
-    <div class="notes-footer">
-
-      <span class="read-time">
-        Read time: 5 mins
-      </span>
-
-      <button class="expand-link"
-              (click)="speak(dayplan.notes)">
-
-        🔊 Listen to Notes
-
-      </button>
-
-      <div class="footer-btns">
-
-        <div class="global-tts">
-
-          <label for="voice">
-            Voice Selection:
-          </label>
-
-          <select id="voice"
-                  [(ngModel)]="selectedVoice">
-
-            @for (voice of voices; track voice.name) {
-
-              <option [ngValue]="voice">
-
-                {{ voice.name }}
-                ({{ voice.lang }})
-
-              </option>
-
-            } @empty {
-
-              <option disabled>
-                Loading voices...
-              </option>
-
-            }
-
-          </select>
-
-          <button class="expand-link"
-                  (click)="stop()">
-
-            Stop All Audio
-
+        <div class="btn-group">
+          <button
+            class="complete-btn"
+            (click)="studyplanservice.GotToDayWiseQuiz(dayplan.dayNumber, dayplan.title, dayplan.notes); clickLoader.classList.add('run-loading')">
+            {{ dayplan.title }} Quiz
           </button>
 
+          <button
+            class="complete-btn"
+            (click)="courseservice.DayWiseCoding(dayplan.dayNumber, dayplan.title); clickLoader.classList.add('run-loading')">
+            {{ dayplan.title }} Coding Question
+          </button>
         </div>
 
+        <br />
+        <br />
+        <p>
+          {{ dayplan.notes }}
+        </p>
       </div>
-
     </div>
 
+    <button 
+      class="summarize-trigger-btn"
+      (click)="courseservice.NotesSummarizer(dayplan.notes); clickLoader.classList.add('run-loading')">
+      Summarize notes
+    </button>
+
+    @if (courseservice.NotesSumData()) {
+      <div class="summary-result-container">
+        <p>{{ courseservice.NotesSumData()?.summary }}</p>
+         <br/>
+        <h3>Important Points:-</h3>
+        @for(points of courseservice.NotesSumData()?.importantPoints ; track $index){
+         
+          <ul>
+            <li>{{points}}</li>
+          </ul>
+        }
+        <br/>
+        <h3>Important Keywords:-</h3>
+        @for(keyword of courseservice.NotesSumData()?.keywords; track $index ){
+           <ul>
+            <li>{{keyword}}</li>
+          </ul>
+        }
+      </div>
+    }
+
+    <div class="notes-footer">
+      <span class="read-time">
+        Read Time: 5 mins
+      </span>
+
+      <button
+        class="expand-link"
+        (click)="speak(dayplan.notes)">
+        🔊 Listen Notes
+      </button>
+
+      <div class="global-tts">
+        <label>
+          Voice:
+        </label>
+        <select [(ngModel)]="selectedVoice">
+          @for (voice of voices; track voice.name) {
+            <option [ngValue]="voice">
+              {{ voice.name }} ({{ voice.lang }})
+            </option>
+          } @empty {
+            <option disabled>
+              Loading Voices...
+            </option>
+          }
+        </select>
+
+        <button
+          class="expand-link"
+          (click)="stop()">
+          Stop Audio
+        </button>
+      </div>
+    </div>
   } @else {
-
-    <div class="loading-state">
-
-      <div class="spinner"></div>
-
-      <p>
-        Generating your custom notes...
-      </p>
-
+    <div class="loading-state-embedded">
+      <div class="loader-wrapper">
+        <div class="spinner"></div>
+        <div class="loading-text">
+          Generating Your Notes...
+        </div>
+        <div class="loading-dots">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
     </div>
-
   }
-
 </div>
+}
+
+@placeholder {
+<div class="loading-state">
+  <div class="loader-wrapper">
+    <div class="spinner"></div>
+    <div class="loading-text">
+      Assembling Workspace Canvas...
+    </div>
+    <div class="loading-dots">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </div>
+</div>
+}

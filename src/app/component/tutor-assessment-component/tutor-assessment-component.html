@@ -1,0 +1,212 @@
+@defer (on timer(2s)) {
+<div class="assessment-page">
+
+    <div #loaderScreen class="click-loader-overlay">
+        <div class="loader-box">
+            <div class="main-spinner"></div>
+            <h2>Processing Request...</h2>
+            <p>Please wait while your action is being processed.</p>
+        </div>
+    </div>
+
+    <div class="assessment-card">
+
+        <div class="header">
+
+            <h2>📝 Assessment Generator</h2>
+
+            <p>
+                Generate MCQs and Coding Assessments
+                automatically for your course
+            </p>
+
+        </div>
+
+        <div class="form-grid">
+
+            <div class="input-box">
+
+                <label>MCQ Count</label>
+
+                <select
+                (change)="courseservice.mcqcount.set(+$any($event.target).value)">
+
+                    <option value="">
+                        Choose MCQs
+                    </option>
+
+                    <option value="5">5 MCQs</option>
+
+                    <option value="10">10 MCQs</option>
+
+                    <option value="15">15 MCQs</option>
+
+                </select>
+
+            </div>
+
+            <div class="input-box">
+
+                <label>Coding Questions</label>
+
+                <select
+                (change)="courseservice.codingcount.set(+$any($event.target).value)">
+
+                    <option value="">
+                        Choose Coding Questions
+                    </option>
+
+                    <option value="1">1 Question</option>
+
+                    <option value="2">2 Questions</option>
+
+                    <option value="3">3 Questions</option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+        <button
+        class="generate-btn"
+        (click)="courseservice.ShowAssessment(
+        courseservice.Currenttitle(),
+        courseservice.mcqcount(),
+        courseservice.codingcount()
+        ); loaderScreen.classList.add('run-loading')">
+
+            🚀 Generate Assessment
+
+        </button>
+
+    </div>
+
+
+    <div class="results-card">
+
+        <div class="result-header">
+
+            <h2>
+                📊 Assessment Results
+            </h2>
+
+            <button
+            class="result-btn"
+            (click)="courseservice.ShowAssessmentResults(
+            courseservice.TutorId()
+            ); loaderScreen.classList.add('run-loading')">
+
+                Show Results
+
+            </button>
+
+        </div>
+
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>Student</th>
+
+                        
+
+                        <th>Total</th>
+
+                        <th>MCQ</th>
+
+                        <th>Coding</th>
+
+                        <th>Analysis</th>
+
+                        <th>Date</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    @for(
+                    result of courseservice.AssessmentResultStore();
+                    track $index
+                    ){
+
+                    <tr>
+
+                        <td>
+                            {{result.studentId}}
+                        </td>
+
+                        
+                        <td>
+
+                            <span class="score total">
+
+                                {{result.totalScore}}
+
+                            </span>
+
+                        </td>
+
+                        <td>
+
+                            <span class="score mcq">
+
+                                {{result.mcqScore}}
+
+                            </span>
+
+                        </td>
+
+                        <td>
+
+                            <span class="score coding">
+
+                                {{result.codingScore}}
+
+                            </span>
+
+                        </td>
+
+                        <td class="analysis">
+
+                            {{result.analysis}}
+
+                        </td>
+
+                        <td>
+
+                            {{result.submittedAt }}
+
+                        </td>
+
+                    </tr>
+
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+}
+
+@placeholder {
+<div class="page-loader">
+    <div class="loader-box">
+        <div class="main-spinner"></div>
+        <h2>Loading Assessment Workspace...</h2>
+        <p>Please wait while modules are getting ready...</p>
+    </div>
+</div>
+}

@@ -1,0 +1,45 @@
+<div class="container">
+
+  <h2>Speech To Text</h2>
+
+  <button (click)="startListening()">
+    🎤 Start Listening
+  </button>
+
+  <button (click)="stopListening()">
+    ⏹ Stop Listening
+  </button>
+
+  <button (click)="clearText()">
+    🗑 Clear
+  </button>
+
+  <hr>
+
+  <p>
+    <strong>Status:</strong>
+    {{ isListening() ? 'Listening...' : 'Stopped' }}
+  </p>
+
+  <h3>Transcript</h3>
+
+  <textarea
+    rows="12"
+    cols="100"
+    readonly
+  >{{ transcript() }}</textarea>
+
+  <!-- <textarea
+    rows="12"
+    cols="100"
+   
+  >{{ transcript() }}</textarea> -->
+
+  <br><br>
+
+  <div>
+    <strong>Recognized Text:</strong>
+    <p>{{ transcript() }}</p>
+  </div>
+
+</div>

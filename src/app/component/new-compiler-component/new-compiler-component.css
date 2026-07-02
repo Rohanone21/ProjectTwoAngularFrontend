@@ -1,5 +1,4 @@
 /* MAIN LAYOUT */
-
 .compiler-layout{
 display:flex;
 height:100vh;
@@ -8,7 +7,6 @@ overflow:hidden;
 }
 
 /* LEFT SIDE */
-
 .problem-panel{
 width:45%;
 background:#f8fafc;
@@ -82,7 +80,6 @@ border-left:5px solid #22c55e;
 }
 
 /* RIGHT PANEL */
-
 .editor-panel{
 width:55%;
 display:flex;
@@ -91,7 +88,6 @@ background:#111827;
 }
 
 /* TOP BAR */
-
 .editor-header{
 height:75px;
 background:#1e293b;
@@ -130,7 +126,6 @@ cursor:pointer;
 }
 
 /* EDITOR */
-
 .editor-wrapper{
 flex:1;
 padding:20px;
@@ -152,7 +147,6 @@ line-height:1.7;
 }
 
 /* BUTTONS */
-
 .action-buttons{
 padding:20px;
 }
@@ -170,7 +164,6 @@ cursor:pointer;
 }
 
 /* RESULTS */
-
 .result-section{
 padding:20px;
 background:#0f172a;
@@ -252,26 +245,69 @@ margin-top:10px;
 }
 
 /* RESPONSIVE */
-
 @media(max-width:1000px){
-
 .compiler-layout{
 flex-direction:column;
 height:auto;
 }
-
 .problem-panel,
 .editor-panel{
 width:100%;
 }
-
 .editor-panel{
 min-height:100vh;
 }
-
 .io-grid,
 .result-grid{
 flex-direction:column;
 }
+}
 
+/* =========================================================================
+   🆕 NEW ADAPTIVE LAYOUT LOADING CANVAS SYSTEM
+   ========================================================================= */
+.page-loader {
+  position: fixed;
+  inset: 0;
+  background: #0f172a;
+  z-index: 999999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.loader-box {
+  text-align: center;
+  max-width: 500px;
+  padding: 0 20px;
+}
+
+.main-spinner {
+  width: 75px;
+  height: 75px;
+  border: 6px solid #334155;
+  border-top-color: #2563eb;
+  border-radius: 50%;
+  animation: spinWorkspaceEngine 1s linear infinite;
+  margin: 0 auto 24px auto;
+}
+
+.loader-box h2 {
+  color: #ffffff;
+  margin-bottom: 12px;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.loader-box p {
+  color: #94a3b8;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+@keyframes spinWorkspaceEngine {
+  to {
+    transform: rotate(360deg);
+  }
 }

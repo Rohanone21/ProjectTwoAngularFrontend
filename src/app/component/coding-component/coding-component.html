@@ -1,5 +1,5 @@
+@defer (on timer(2s)) {
 <div class="hr-workspace">
-  <!-- LEFT COLUMN: Problem Description -->
   <aside class="problem-container">
     <header class="problem-header">
       @for (code of courseservice.codingproblem(); track $index) {
@@ -46,7 +46,6 @@
     </div>
   </aside>
 
-  <!-- RIGHT COLUMN: Editor & Results -->
   <main class="editor-container">
     <div class="editor-toolbar">
       <div class="lang-selector">
@@ -74,7 +73,6 @@
       <button class="btn-submit" (click)="ShowAnswer()">Submit Code</button>
     </div>
 
-    <!-- Result Overlay/Section -->
     @if (codingservice.CodeAnswer().length > 0) {
       <div class="results-panel">
         <div class="results-header">
@@ -100,7 +98,7 @@
                 </div>
               </div>
 
-              @if (res. errors && res. errors.length > 0) {
+              @if (res.errors && res.errors.length > 0) {
                 <div class="error-log">
                   <h4>Compiler errors</h4>
                   @for (err of res.errors; track $index) {
@@ -109,12 +107,10 @@
                 </div>
               }
 
-
-                <div>
-                  <label>feedback</label>
-                  <pre>{{ res.feedback }}</pre>
-                </div>
-              
+              <div>
+                <label>feedback</label>
+                <pre>{{ res.feedback }}</pre>
+              </div>
             </div>
           }
         </div>
@@ -122,3 +118,14 @@
     }
   </main>
 </div>
+}
+
+@placeholder {
+<div class="page-loader">
+  <div class="loader-box">
+    <div class="main-spinner"></div>
+    <h2>Loading Workspace Environment...</h2>
+    <p>Please wait while your sandbox compilers and assessment pipelines prepare configuration files...</p>
+  </div>
+</div>
+}

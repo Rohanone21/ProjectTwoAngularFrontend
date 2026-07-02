@@ -1,69 +1,155 @@
+@defer (on timer(2s)) {
 <div class="notes-container">
+
   <header class="page-header">
     <h2>📘 Course Library</h2>
     <p>Your personal study hub</p>
-
-    <!-- Global TTS Controls -->
- 
   </header>
 
   <section class="course-list">
+
     @for (course of courseservice.ContentData(); track course.courseId) {
-      <article class="notes-card">
-        <div class="notes-header">
-          <div class="id-badge">ID: {{ course.courseId }}</div>
-          
-          <div class="header-main">
-            <span class="category-badge">{{ course.category }}</span>
-            <h3 class="course-title">{{ course.title }}</h3>
+
+    <article class="notes-card">
+
+      <div class="top-strip"></div>
+
+      <div class="notes-header">
+
+        <div class="course-meta">
+
+          <div class="left-meta">
+            <span class="id-badge">
+              Course #{{course.courseId}}
+            </span>
+
+            <span class="category-badge">
+              {{course.category}}
+            </span>
           </div>
 
-          <div class="action-grid">
-            <button (click)="courseservice.ViewQuiz(course.courseId)">Generate Quiz</button>
-            <button (click)="courseservice.GoToChat(course.courseId)">Chat Bot</button>
-            <button (click)="courseservice.ViewCodingProblem(course.courseId)">Coding Problem</button>
-            <button (click)="courseservice.ViewCoursePlan(course.courseId)">Study Plan</button>
-            <button (click)="courseservice. ShowInterviewQuestions(course.courseId)">Show interview Questions</button>
-                  <button (click)="courseservice. ShowCodingInterviewQuestions(course.courseId)">Show Coding interview Questions</button>
-          </div>
-          
           <button class="copy-btn" title="Copy Notes">
-             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+            📋
           </button>
+
         </div>
 
-        <div class="notes-body">
-          <div class="content-wrapper">
-            {{ course.notes }}
-          </div>
+        <h2 class="course-title">
+          {{course.title}}
+        </h2>
+
+      </div>
+
+
+      <div class="action-grid">
+
+        <button (click)="courseservice.ViewQuiz(course.courseId)">
+          Generate Quiz
+        </button>
+
+        <button (click)="courseservice.GoToChat(course.courseId)">
+          Chat Bot
+        </button>
+
+        <button (click)="courseservice.ViewCodingProblem(course.courseId)">
+          Coding Problems
+        </button>
+
+        <button (click)="courseservice.ViewCoursePlan(course.courseId)">
+          Study Plan
+        </button>
+
+        <button (click)="courseservice.ShowInterviewQuestions(course.courseId)">
+          Interview Questions
+        </button>
+
+        <button (click)="courseservice.ShowCodingInterviewQuestions(course.courseId)">
+          Coding Interview
+        </button>
+
+        <button (click)="courseservice.GoToAssessment(course.courseId)">
+          Assessment
+        </button>
+
+        <button (click)="courseservice.ChatWithTutor(course.courseId)">
+         Chat with Tutor
+        </button>
+
+        <button (click)="courseservice.GotoEvaluate()">
+          Mock Interview
+        </button>
+
+       <button (click)="courseservice.GoToRevisionComponent()">
+           Revision Notes
+        </button>
+
+      </div>
+
+
+      <div class="notes-body">
+
+        <div class="notes-heading">
+          📖 Course Notes
         </div>
-        
-        <div class="notes-footer">
-          <span class="read-time">Read time: 5 mins</span>
-          
-            <button class="expand-link" (click)="speak(course.notes)">
-              🔊 Listen to Notes
-            </button>
-          <div class="footer-btns">
-               <div class="global-tts">
-      <label for="voice">Voice Selection: </label>
-      <select id="voice" [(ngModel)]="selectedVoice">
-        @for (voice of voices; track voice.name) {
-          <option [ngValue]="voice">{{ voice.name }} ({{ voice.lang }})</option>
-        } @empty {
-          <option disabled>Loading voices...</option>
-        }
-      </select>
-      <button class="expand-link" (click)="stop()">Stop All Audio</button>
-    </div>
-    <br/>
-    <br/>
-        
-          </div>
+
+        <div class="content-wrapper">
+          {{course.notes}}
         </div>
-      </article>
-    } @empty {
-      <div class="empty-state">No courses found in your library.</div>
+
+      </div>
+
+
+      <div class="notes-footer">
+
+        <div class="read-time">
+          ⏱ Estimated Reading Time: 5 mins
+        </div>
+
+        <button class="listen-btn"
+                (click)="speak(course.notes)">
+          🔊 Listen Notes
+        </button>
+
+      </div>
+
+      <div class="voice-section">
+
+        <label>Select Voice</label>
+
+        <select [(ngModel)]="selectedVoice">
+
+          @for (voice of voices; track voice.name) {
+
+          <option [ngValue]="voice">
+            {{voice.name}} ({{voice.lang}})
+          </option>
+
+          }
+
+        </select>
+
+        <button class="stop-btn"
+                (click)="stop()">
+          Stop Audio
+        </button>
+
+      </div>
+
+    </article>
+
     }
+
   </section>
+
 </div>
+}
+
+@placeholder {
+<div class="page-initial-loader">
+  <div class="loader-inner-container">
+    <div class="spinner-main"></div>
+    <div class="loading-text">Loading Study Hub...</div>
+    <div class="loading-desc">Fetching lecture archives, indexing reference materials, and mapping course modules configuration...</div>
+  </div>
+</div>
+}

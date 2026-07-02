@@ -1,4 +1,14 @@
+@defer (on timer(2s)) {
 <div class="study-plan-container">
+
+  <div #clickLoader class="click-loader-overlay">
+    <div class="loader-box">
+      <div class="main-spinner"></div>
+      <h2>AI is assembling your request...</h2>
+      <p>Allocating learning nodes, optimizing schedule spacing, and organizing modules...</p>
+    </div>
+  </div>
+
   <header class="planner-header">
     <h2>📅 Smart Study Planner</h2>
     <p class="subtitle">Select your timeline and generate a custom roadmap.</p>
@@ -17,7 +27,7 @@
           <option value="25">25 Days (Mastery)</option>
           <option value="30">30 Days (Full Course)</option>
         </select>
-        <button class="generate-btn" (click)="ShowPlan()">
+        <button class="generate-btn" (click)="ShowPlan(); clickLoader.classList.add('run-loading')">
           <span>Generate Plan</span>
           <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
         </button>
@@ -25,21 +35,20 @@
     </div>
   </div>
 
-  @if(studyplanservice.Plan()){
+  @if (studyplanservice.Plan()){
     <div class="plan-section">
       <div class="plan-header">
         <h3>Generated Study Plan</h3>
         <span class="plan-meta">{{studyplanservice.Plan()?.days?.length}} Days Scheduled</span>
       </div>
 
-      <!-- The Grid Container -->
       <div class="plan-grid">
-        @for(day of studyplanservice.Plan()?.days; track $index){
+        @for (day of studyplanservice.Plan()?.days; track $index){
           <div class="day-card">
             <div class="day-number">Day {{day.dayNumber}}</div>
             <div class="day-content">
               <h4>{{day.title}}</h4>
-              <button class="notes-btn" (click)="studyplanservice.ShowDayWiseNote(courseservice.CurrentCourseId(), day.dayNumber, day.title)">
+              <button class="notes-btn" (click)="studyplanservice.ShowDayWiseNote(courseservice.CurrentCourseId(), day.dayNumber, day.title); clickLoader.classList.add('run-loading')">
                 Generate Notes
               </button>
             </div>
@@ -49,3 +58,14 @@
     </div>
   }
 </div>
+}
+
+@placeholder {
+<div class="page-loader">
+  <div class="loader-box">
+    <div class="main-spinner"></div>
+    <h2>Loading Planner Workspace...</h2>
+    <p>Please wait while your customized scheduling sandbox environments prepare layout modules...</p>
+  </div>
+</div>
+}

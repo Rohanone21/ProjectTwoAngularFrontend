@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { CourseService } from '../../service/course-service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { AuthService } from '../../service/auth-service';
@@ -15,6 +15,7 @@ public  courseservice=inject(CourseService);
   public route = inject(ActivatedRoute);
   public auth = inject(AuthService);
  public router = inject(Router);
+  // CurrentEmails=signal<string>('');
  user:any;
  ngOnInit() {
     this.route.queryParams.subscribe(params => {
@@ -23,7 +24,8 @@ public  courseservice=inject(CourseService);
           email: params['email'],
           name: params['name']
         };
-
+        //  this.CurrentEmails.set(user.email);
+        //  console.log("CurrentEmails",this.CurrentEmails());
         this.auth.setUser(user);
         this.user = user;
       } else {

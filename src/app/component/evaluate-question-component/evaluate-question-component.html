@@ -1,0 +1,112 @@
+@defer (on timer(2s)) {
+<div class="interview-page">
+
+  <div #clickLoader class="click-loader-overlay">
+    <div class="loader-inner-container">
+      <div class="spinner"></div>
+      <div class="loading-text">Analyzing Response Stream...</div>
+      <div class="loading-desc">Parsing language metrics, running linguistic assessments, and formatting optimization guidelines...</div>
+    </div>
+  </div>
+
+  <div class="question-card">
+    <h1>AI Mock Interview Evaluation</h1>
+
+    <div class="info-row">
+      <span class="label">Role:</span>
+      <span>{{ courseservice.Role() }}</span>
+    </div>
+
+    <div class="info-row">
+      <span class="label">Question:</span>
+      <span>{{ courseservice.Questions2() }}</span>
+    </div>
+  </div>
+
+  <div class="speech-card">
+    <h2>Answer Recording</h2>
+
+    <div class="button-group">
+      <button class="start-btn" (click)="speechservice.startListening()">
+        🎤 Start
+      </button>
+
+      <button class="stop-btn" (click)="speechservice.stopListening()">
+        ⏹ Stop
+      </button>
+
+      <button class="clear-btn" (click)="speechservice.clearText()">
+        🗑 Clear
+      </button>
+    </div>
+
+    <div class="status">
+      Status :
+      <span [class.listening]="speechservice.isListening()">
+        {{ speechservice.isListening() ? 'Listening...' : 'Stopped' }}
+      </span>
+    </div>
+
+    <textarea rows="10" (input)="speechservice.transcript.set($any($event.target).value)">
+{{ speechservice.transcript() }}
+    </textarea>
+
+    <button class="submit-btn" (click)="courseservice.EvaulateAnswer(courseservice.Role(), courseservice.Questions2(), speechservice.transcript()); clickLoader.classList.add('run-loading')">
+      Evaluate Answer
+    </button>
+  </div>
+
+  @if(courseservice.EvaluateData().length > 0){
+    @for(result of courseservice.EvaluateData(); track $index){
+      <div class="result-card">
+        <h2>Interview Evaluation Report</h2>
+
+        <div class="score-box">
+          Score : {{ result.score }}/10
+        </div>
+
+        <div class="section">
+          <h3>Feedback</h3>
+          <p>{{ result.feedback }}</p>
+        </div>
+
+        <div class="section">
+          <h3>Strengths</h3>
+          <ul>
+            @for(item of result.strengths; track $index){
+              <li>{{ item }}</li>
+            }
+          </ul>
+        </div>
+
+        <div class="section">
+          <h3>Weaknesses</h3>
+          <ul>
+            @for(item of result.weaknesses; track $index){
+              <li>{{ item }}</li>
+            }
+          </ul>
+        </div>
+
+        <div class="section">
+          <h3>Suggested Answer</h3>
+          <div class="suggested-answer">
+            {{ result.suggestedAnswer }}
+          </div>
+        </div>
+      </div>
+    }
+  }
+
+</div>
+}
+
+@placeholder {
+<div class="page-initial-loader">
+  <div class="loader-inner-container">
+    <div class="spinner"></div>
+    <div class="loading-text">Loading Evaluation Panel...</div>
+    <div class="loading-desc">Setting up runtime environments, connecting language tools, and preparing your assessment workspace...</div>
+  </div>
+</div>
+}

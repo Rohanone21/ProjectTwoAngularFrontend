@@ -9,7 +9,18 @@ export class CodingSerivce {
 
 
 constructor(){
-
+const codedata=localStorage.getItem('code');
+const languagedata=localStorage.getItem('language');
+if(codedata){
+this.Code.set(codedata);
+}
+if(languagedata){
+this.Language.set(languagedata);
+}
+effect(()=>{
+  localStorage.setItem('code',this.Code());
+  localStorage.setItem('language',this.Language());
+})
 }
 Code =signal<string>('');
 Language=signal<string>('');

@@ -1,0 +1,282 @@
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family: 'Segoe UI',sans-serif;
+}
+
+.notes-page{
+  min-height:100vh;
+  padding:40px;
+  background: linear-gradient(135deg, #eef2ff, #f8fafc);
+}
+
+.hero-section{
+  text-align:center;
+  margin-bottom:40px;
+}
+
+.hero-section h1{
+  font-size:42px;
+  color:#0f172a;
+  margin-bottom:10px;
+}
+
+.hero-section p{
+  color:#64748b;
+  font-size:18px;
+}
+
+.course-list{
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(500px,1fr));
+  gap:30px;
+}
+
+.course-card{
+  background:white;
+  border-radius:24px;
+  padding:30px;
+  box-shadow: 0 12px 30px rgba(0,0,0,.08);
+  display:flex;
+  flex-direction:column;
+  transition:.3s;
+}
+
+.course-card:hover{
+  transform:translateY(-8px);
+  box-shadow: 0 20px 40px rgba(0,0,0,.12);
+}
+
+.card-header{
+  margin-bottom:25px;
+}
+
+.course-meta{
+  display:flex;
+  gap:12px;
+  margin-bottom:15px;
+}
+
+.course-id{
+  background:#dbeafe;
+  color:#1d4ed8;
+  padding:8px 16px;
+  border-radius:30px;
+  font-size:13px;
+  font-weight:600;
+}
+
+.category{
+  background:#dcfce7;
+  color:#15803d;
+  padding:8px 16px;
+  border-radius:30px;
+  font-size:13px;
+  font-weight:600;
+}
+
+.course-info h2{
+  color:#0f172a;
+  font-size:28px;
+}
+
+.action-section{
+  display:grid;
+  grid-template-columns: repeat(3,1fr);
+  gap:12px;
+  margin-bottom:25px;
+}
+
+.primary-btn{
+  border:none;
+  padding:14px;
+  border-radius:14px;
+  background: linear-gradient(135deg, #2563eb, #7c3aed);
+  color:white;
+  cursor:pointer;
+  font-size:15px;
+  font-weight:600;
+  transition:.3s;
+}
+
+.primary-btn:hover{
+  transform:translateY(-2px);
+}
+
+.content-box{
+  background:#f8fafc;
+  border-radius:18px;
+  border:1px solid #e2e8f0;
+  padding:28px;
+  max-height:500px;
+  overflow:auto;
+  margin-bottom:25px;
+}
+
+.course-content{
+  white-space:pre-wrap;
+  line-height:2;
+  font-size:16px;
+  color:#334155;
+}
+
+.course-content h1,
+.course-content h2,
+.course-content h3{
+  color:#0f172a;
+  margin-bottom:15px;
+}
+
+.course-content p{
+  margin-bottom:16px;
+}
+
+.course-content ul{
+  padding-left:20px;
+}
+
+.course-content li{
+  margin-bottom:10px;
+}
+
+.course-content code{
+  background:#e2e8f0;
+  padding:4px 8px;
+  border-radius:6px;
+  font-family:Consolas;
+}
+
+.content-box::-webkit-scrollbar{
+  width:8px;
+}
+
+.content-box::-webkit-scrollbar-thumb{
+  background:#cbd5e1;
+  border-radius:20px;
+}
+
+.card-footer{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.footer-left{
+  color:#64748b;
+}
+
+.footer-right{
+  background:#ede9fe;
+  color:#6d28d9;
+  padding:10px 16px;
+  border-radius:20px;
+  font-size:13px;
+}
+
+.empty-state{
+  grid-column:1/-1;
+  text-align:center;
+  background:white;
+  padding:80px;
+  border-radius:24px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.08);
+}
+
+@media(max-width:768px){
+  .notes-page{ padding:20px; }
+  .course-list{ grid-template-columns:1fr; }
+  .action-section{ grid-template-columns:1fr; }
+  .card-footer{ flex-direction:column; gap:15px; }
+  .course-info h2{ font-size:22px; }
+}
+
+/* =========================================================================
+   🆕 NEW ADAPTIVE LAYOUT LOADER PORTS (Pure Sheet Architecture Config)
+   ========================================================================= */
+
+.page-initial-loader {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(135deg, #eef2ff, #f8fafc);
+  z-index: 999999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.click-loader-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.93);
+  backdrop-filter: blur(6px);
+  z-index: 999999;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Interception toggle rules driven declarative-side via click emitters */
+.click-loader-overlay.run-loading {
+  display: flex !important;
+  animation: cleanExitSequenceEffect 3.5s forwards ease-in-out;
+}
+
+.loader-inner-container {
+  text-align: center;
+  max-width: 500px;
+  padding: 0 24px;
+}
+
+.spinner-main {
+  width: 60px;
+  height: 60px;
+  border: 5px solid #e2e8f0;
+  border-top-color: #2563eb;
+  border-radius: 50%;
+  animation: spinCanvasItem 0.8s linear infinite;
+  margin: 0 auto 24px auto;
+}
+
+.spinner-action {
+  width: 64px;
+  height: 64px;
+  border: 5px solid #e2e8f0;
+  border-top-color: #7c3aed;
+  border-radius: 50%;
+  animation: spinCanvasItem 0.8s linear infinite;
+  margin: 0 auto 24px auto;
+}
+
+.loading-text {
+  font-size: 24px;
+  font-weight: 800;
+  color: #1e293b;
+  margin-bottom: 8px;
+}
+
+.loading-desc {
+  font-size: 15px;
+  color: #64748b;
+  line-height: 1.5;
+}
+
+@keyframes spinCanvasItem {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes cleanExitSequenceEffect {
+  0%, 85% {
+    opacity: 1;
+    pointer-events: all;
+  }
+  100% {
+    opacity: 0;
+    pointer-events: none;
+  }
+}

@@ -8,7 +8,6 @@
 }
 
 /* TOP SECTION */
-
 .top-section {
   max-width: 850px;
   margin: auto;
@@ -36,7 +35,6 @@
 }
 
 /* FORM */
-
 .form-group {
   margin-bottom: 28px;
   display: flex;
@@ -68,7 +66,6 @@
 }
 
 /* BUTTON */
-
 .generate-btn {
   width: 100%;
   padding: 18px;
@@ -89,7 +86,6 @@
 }
 
 /* QUESTIONS */
-
 .questions-wrapper {
   max-width: 1000px;
   margin: auto;
@@ -113,7 +109,6 @@
 }
 
 /* QUESTION NUMBER */
-
 .question-badge {
   display: inline-block;
   background: #2563eb;
@@ -126,7 +121,6 @@
 }
 
 /* DIFFICULTY */
-
 .difficulty {
   position: absolute;
   top: 25px;
@@ -140,7 +134,6 @@
 }
 
 /* QUESTION */
-
 .question-text {
   font-size: 25px;
   color: #0f172a;
@@ -149,7 +142,6 @@
 }
 
 /* ANSWER */
-
 .answer-box {
   background: #f8fafc;
   border-left: 5px solid #22c55e;
@@ -171,29 +163,87 @@
 }
 
 /* RESPONSIVE */
-
 @media (max-width: 768px) {
+  .top-section { padding: 25px; }
+  .main-title { font-size: 30px; }
+  .subtitle { font-size: 16px; }
+  .question-text { font-size: 21px; }
+  .difficulty { position: static; display: inline-block; margin-bottom: 18px; }
+}
 
-  .top-section {
-    padding: 25px;
+/* =========================================================================
+   🆕 NEW FULLSCREEN ADAPTIVE LOADING INFRASTRUCTURE (HTML & CSS Driven Only)
+   ========================================================================= */
+
+.page-initial-loader {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(to right, #f8fafc, #eef2ff);
+  z-index: 999999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Arial, sans-serif;
+}
+
+.click-loader-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(8px);
+  z-index: 999999;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  font-family: Arial, sans-serif;
+}
+
+/* Injected dynamically to activate instant interactive window frames */
+.click-loader-overlay.run-loading {
+  display: flex !important;
+  animation: interceptorHidingSequence 3.5s forwards ease-in-out;
+}
+
+.loader-inner-container {
+  text-align: center;
+  max-width: 520px;
+  padding: 0 24px;
+}
+
+.spinner {
+  width: 75px;
+  height: 75px;
+  border: 7px solid #e2e8f0;
+  border-top-color: #2563eb;
+  border-radius: 50%;
+  animation: rotationProcessingLoop 0.9s linear infinite;
+  margin: 0 auto 25px auto;
+}
+
+.loading-text {
+  font-size: 23px;
+  font-weight: 700;
+  color: #1e293b;
+  margin-bottom: 10px;
+}
+
+.loading-desc {
+  font-size: 15px;
+  color: #64748b;
+  line-height: 1.6;
+}
+
+@keyframes rotationProcessingLoop {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes interceptorHidingSequence {
+  0%, 85% {
+    opacity: 1;
+    pointer-events: all;
   }
-
-  .main-title {
-    font-size: 30px;
+  100% {
+    opacity: 0;
+    pointer-events: none;
   }
-
-  .subtitle {
-    font-size: 16px;
-  }
-
-  .question-text {
-    font-size: 21px;
-  }
-
-  .difficulty {
-    position: static;
-    display: inline-block;
-    margin-bottom: 18px;
-  }
-
 }

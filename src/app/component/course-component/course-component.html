@@ -1,110 +1,198 @@
+@defer (on timer(2s)) {
+
 <div class="dashboard-container">
 
-  <!-- Sidebar -->
-  <aside class="sidebar">
-    <h2 class="logo">LearnSmart</h2>
+  <!-- SIDEBAR -->
 
-    <ul>
-      <li class="active">🏠 Dashboard</li>
-      <li>📚 Courses</li>
-      <li>📝 Assignments</li>
-      <li>📊 Progress</li>
-      <li>⚙️ Settings</li>
-    </ul>
+  <aside class="sidebar">
+
+    <div class="logo-section">
+      <h2>📚 LearnSmart</h2>
+    </div>
+
+    <nav>
+
+      <ul>
+
+        <li class="active">🏠 Dashboard</li>
+
+        <li>📘 My Courses</li>
+
+        <li>📝 Assignments</li>
+
+        <li>📊 Progress</li>
+
+        <li>🎯 Assessments</li>
+
+        <li>⚙ Settings</li>
+
+      </ul>
+
+    </nav>
+
   </aside>
 
-  <!-- Main -->
+  <!-- MAIN CONTENT -->
+
   <main class="main-content">
 
-    <!-- Topbar -->
+    <!-- TOPBAR -->
+
     <div class="topbar">
+
       <div>
-        <h2>Welcome, {{ user?.name || 'Student' }} 👋</h2>
+
+        <h1>
+          Welcome, {{ user?.name || 'Student' }} 👋
+        </h1>
+
         <span>{{ user?.email }}</span>
+
       </div>
 
-      <button class="logout-btn" (click)="logout()">Logout</button>
+      <button class="logout-btn"
+      (click)="logout()">
+
+        Logout
+
+      </button>
+
     </div>
 
-    <!-- Stats -->
-    <div class="cards">
-      <div class="card">
+    <!-- STATS -->
+
+    <div class="stats-grid">
+
+      <div class="stat-card">
+
         <h3>📚 Courses</h3>
-        <p>{{ courseservice.CoursesData().length }}</p>
+
+        <h2>{{ courseservice.CoursesData().length }}</h2>
+
       </div>
 
-      <div class="card">
+      <div class="stat-card">
+
         <h3>📝 Assignments</h3>
-        <p>2 Pending</p>
+
+        <h2>2</h2>
+
       </div>
 
-      <div class="card">
-        <h3>📊 Progress</h3>
-        <p>75%</p>
+      <div class="stat-card">
+
+        <h3>📈 Progress</h3>
+
+        <h2>75%</h2>
+
       </div>
+
     </div>
 
-    <!-- LMS Layout -->
-    <div class="lms-layout">
+    <!-- SEARCH -->
 
-      <!-- LEFT PANEL -->
-      
+    <div class="search-section">
 
-      <!-- RIGHT PANEL -->
-      <div class="course-section">
+      <input
+      type="number"
+      placeholder="Search Course by ID"
+      (input)="courseservice.Id.set(+$any($event.target).value)">
 
-        <!-- Search -->
-        <div class="search-bar-container">
-          <input type="number" placeholder="Search by Course ID"
-            (input)="courseservice.Id.set(+$any($event.target).value)" />
+      <button class="search-btn"
+      (click)="courseservice.GetCourseById(courseservice.Id())">
 
-          <button class="btn search-btn"
-            (click)="courseservice.GetCourseById(courseservice.Id())">
-            Search
-          </button>
+        Search
 
-          <button class="btn reset-btn"
-            (click)="courseservice.GetAllCourses()">
-            Reset
-          </button>
+      </button>
+
+      <button class="reset-btn"
+      (click)="courseservice.GetAllCourses()">
+
+        Reset
+
+      </button>
+
+    </div>
+
+    <!-- COURSES -->
+
+    <div class="course-grid">
+
+      @for(course of courseservice.CoursesData();
+      track course.courseId){
+
+      <div class="course-card">
+
+        <div class="card-top">
+
+          <span class="category">
+            {{course.category}}
+          </span>
+
+          <span
+          class="status"
+          [class.approved]="course.isApproved">
+
+            {{course.isApproved
+            ? 'Approved'
+            : 'Pending'}}
+
+          </span>
+
         </div>
 
-        <!-- Course Grid -->
-        <div class="course-grid">
-          @for (course of courseservice.CoursesData(); track $index) {
+        <h2>{{course.title}}</h2>
 
-            <div class="course-card">
+        <p class="description">
+          {{course.description}}
+        </p>
 
-              <div class="card-header">
-                <h3>{{ course.title }}</h3>
-                <span class="badge" [class.approved]="course.isApproved">
-                  {{ course.isApproved ? '✔ Approved' : '⏳ Pending' }}
-                </span>
-              </div>
+        <div class="course-details">
 
-              <p class="description">{{ course.description }}</p>
+          <p><strong>ID:</strong>
+            {{course.courseId}}
+          </p>
 
-              <div class="details">
-                <p><strong>ID:</strong> {{ course.courseId }}</p>
-                <p><strong>💰:</strong> ₹{{ course.price }}</p>
-                <p><strong>📂:</strong> {{ course.category }}</p>
-                
-              </div>
+          <p><strong>Price:</strong>
+            ₹{{course.price}}
+          </p>
 
-              <div class="card-actions">
-                <button (click)="courseservice.ViewContents($index)"  class="btn view-btn">View</button>
-               
-              </div>
-              <br/>
-
-            </div>
-
-          }
         </div>
+
+        <button
+        class="view-btn"
+        (click)="courseservice.ViewContents($index)">
+
+          View Course
+
+        </button>
 
       </div>
+
+      }
 
     </div>
 
   </main>
+
 </div>
+
+}
+
+@placeholder {
+
+<div class="page-loader">
+
+  <div class="loader-card">
+
+    <div class="spinner"></div>
+
+    <h2>Loading LearnSmart LMS</h2>
+
+    <p>Preparing your learning dashboard...</p>
+
+  </div>
+
+</div>
+
+}

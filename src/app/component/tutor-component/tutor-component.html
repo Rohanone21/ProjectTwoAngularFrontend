@@ -1,78 +1,164 @@
-<div class="create-wrapper">
+@defer (on timer(2s)) {
+<div class="main-container">
 
-  <div class="create-card">
-
-    <h2>📘 Create New Course</h2>
-
-    <!-- Title -->
-    <div class="form-group">
-      <label>Course Title</label>
-      <input
-        type="text"
-        [value]="TutorService.title()"
-        (input)="TutorService.title.set($any($event.target).value)"
-        placeholder="Enter course title"
-      />
+    <div #clickLoader class="click-loader-overlay">
+        <div class="loader-inner-container">
+            <div class="spinner-action"></div>
+            <div class="loading-text">Processing Course Registry...</div>
+            <div class="loading-desc">Synchronizing workspace models, updating course catalog indices, and assembling AI-powered content streams...</div>
+        </div>
     </div>
 
-    <!-- Description -->
-    <div class="form-group">
-      <label>Description</label>
-      <textarea
-        [value]="TutorService.description()"
-        (input)="TutorService.description.set($any($event.target).value)"
-        placeholder="Enter course description">
-      </textarea>
+    <div class="create-wrapper">
+
+        <div class="create-card">
+
+            <div class="header">
+                <h2>📘 Create New Course</h2>
+                <p>Build AI powered learning content</p>
+            </div>
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>Course Title</label>
+                    <input
+                    type="text"
+                    [value]="TutorService.title()"
+                    (input)="TutorService.title.set($any($event.target).value)"
+                    placeholder="Enter course title">
+                </div>
+
+                <div class="form-group">
+                    <label>Price ₹</label>
+                    <input
+                    type="number"
+                    [value]="TutorService.price()"
+                    (input)="TutorService.price.set(+$any($event.target).value)"
+                    placeholder="Price">
+                </div>
+
+            </div>
+
+            <div class="form-group">
+                <label>Description</label>
+                <textarea
+                [value]="TutorService.description()"
+                (input)="TutorService.description.set($any($event.target).value)"
+                placeholder="Enter description">
+                </textarea>
+            </div>
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>Category</label>
+                    <input
+                    type="text"
+                    [value]="TutorService.category()"
+                    (input)="TutorService.category.set($any($event.target).value)"
+                    placeholder="Programming">
+                </div>
+
+                <div class="form-group">
+                    <label>Topic</label>
+                    <input
+                    type="text"
+                    [value]="TutorService.topic()"
+                    (input)="TutorService.topic.set($any($event.target).value)"
+                    placeholder="C++ String">
+                </div>
+
+            </div>
+
+            <div class="form-group">
+                <label>Keywords</label>
+                <input
+                type="text"
+                [value]="TutorService.keywords()"
+                (input)="TutorService.keywords.set($any($event.target).value)"
+                placeholder="array,string,STL,pointers">
+            </div>
+
+            <button
+            class="create-btn"
+            (click)="TutorService.CreateCourse(); clickLoader.classList.add('run-loading')">
+                🚀 Create Course
+            </button>
+
+        </div>
+
     </div>
 
-    <!-- Price -->
-    <div class="form-group">
-      <label>Price (₹)</label>
-      <input
-        type="number"
-        [value]="TutorService.price()"
-        (input)="TutorService.price.set(+$any($event.target).value)"
-        placeholder="Enter price"
-      />
-    </div>
+    <div class="course-section">
 
-    <!-- Category -->
-    <div class="form-group">
-      <label>Category</label>
-      <input
-        type="text"
-        [value]="TutorService.category()"
-        (input)="TutorService.category.set($any($event.target).value)"
-        placeholder="Enter category"
-      />
-    </div>
+        <div class="search-panel">
 
-      
-       <div class="form-group">
-      <label>Topic</label>
-      <input
-        type="text"
-        [value]="TutorService.topic()"
-        (input)="TutorService.topic.set($any($event.target).value)"
-        placeholder="Enter topic Name"
-      />
-    </div>
-     <div class="form-group">
-      <label>keywords</label>
-      <input
-        type="text"
-        [value]="TutorService.keywords()"
-        (input)="TutorService.keywords.set($any($event.target).value)"
-        placeholder="Enter keywords"
-      />
-    </div>
-    <!-- Button -->
-    <button
-      class="btn create-btn"
-      (click)="TutorService.CreateCourse()">
-      🚀 Create Course
-    </button>
+            <input
+            type="number"
+            placeholder="Search Course ID"
+            (input)="courseservice.Id.set(+$any($event.target).value)">
 
-  </div>
+            <button
+            class="search-btn"
+            (click)="courseservice.GetCourseById(courseservice.Id()); clickLoader.classList.add('run-loading')">
+                Search
+            </button>
+
+            <button
+            class="reset-btn"
+            (click)="courseservice.GetAllCourses(); clickLoader.classList.add('run-loading')">
+                Reset
+            </button>
+
+        </div>
+
+        <div class="course-grid">
+
+            @for(course of courseservice.CoursesData(); track $index){
+
+            <div class="course-card">
+
+                <div class="card-header">
+                    <h3>{{course.title}}</h3>
+                    <span class="badge" [class.approved]="course.isApproved">
+                        {{course.isApproved ? 'Approved' : 'Pending'}}
+                    </span>
+                </div>
+
+                <p class="description">
+                    {{course.description}}
+                </p>
+
+                <div class="details">
+                    <div>📌 ID: {{course.courseId}}</div>
+                    <div>💰 ₹ {{course.price}}</div>
+                    <div>📂 {{course.category}}</div>
+                </div>
+
+                <button
+                class="view-btn"
+                (click)="courseservice.NewViewContents($index); clickLoader.classList.add('run-loading')">
+                    View Course
+                </button>
+
+            </div>
+
+            }
+
+        </div>
+
+    </div>
 
 </div>
+}
+
+@placeholder {
+<div class="page-initial-loader">
+    <div class="loader-inner-container">
+        <div class="spinner-main"></div>
+        <div class="loading-text">Loading Course Studio...</div>
+        <div class="loading-desc">Securing analytical telemetry endpoints, pulling available course matrices, and staging editor environments...</div>
+    </div>
+</div>
+}

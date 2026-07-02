@@ -1,0 +1,77 @@
+<p>notification-component works!</p>
+<div class="notify-container">
+
+<h2>
+
+🔔 Realtime Notification
+
+</h2>
+
+
+<input
+
+type="text"
+
+[(ngModel)]="title"
+
+placeholder="Title"
+
+>
+
+
+<textarea
+
+[(ngModel)]="message"
+
+placeholder="Message"
+
+>
+
+</textarea>
+
+
+<button
+(click)="send()"
+>
+
+Send
+
+</button>
+
+
+<div class="notification-list">
+
+@for(
+item of
+service.notifications;
+track $index
+)
+{
+
+<div class="card">
+
+<h3>
+
+{{item.title}}
+
+</h3>
+
+<p>
+
+{{item.message}}
+
+</p>
+
+<span>
+
+{{item.time}}
+
+</span>
+
+</div>
+
+}
+
+</div>
+
+</div>

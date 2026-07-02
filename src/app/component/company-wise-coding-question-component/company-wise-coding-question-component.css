@@ -205,21 +205,85 @@
 }
 
 @media(max-width:768px){
+  .coding-page{ padding:15px; }
+  .top-section{ padding:25px; }
+  .format-grid{ grid-template-columns:1fr; }
+  .main-title{ font-size:28px; }
+}
 
-  .coding-page{
-    padding:15px;
+/* =========================================================================
+   🆕 NEW ADAPTIVE LOADERS INFRASTRUCTURE (HTML & CSS Control Loop)
+   ========================================================================= */
+
+.page-initial-loader {
+  position: fixed;
+  inset: 0;
+  background: #f4f7fb;
+  z-index: 999999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Arial, sans-serif;
+}
+
+.click-loader-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(8px);
+  z-index: 999999;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  font-family: Arial, sans-serif;
+}
+
+/* Token injection rule activating interactive operational views */
+.click-loader-overlay.run-loading {
+  display: flex !important;
+  animation: hideLoaderSequence 3.5s forwards ease-in-out;
+}
+
+.loader-inner-container {
+  text-align: center;
+  max-width: 540px;
+  padding: 0 24px;
+}
+
+.spinner {
+  width: 75px;
+  height: 75px;
+  border: 7px solid #e5e7eb;
+  border-top-color: #2563eb;
+  border-radius: 50%;
+  animation: rotateClockwiseEngine 0.9s linear infinite;
+  margin: 0 auto 25px auto;
+}
+
+.loading-text {
+  font-size: 24px;
+  font-weight: 700;
+  color: #1f2937;
+  margin-bottom: 12px;
+}
+
+.loading-desc {
+  font-size: 15px;
+  color: #4b5563;
+  line-height: 1.6;
+}
+
+@keyframes rotateClockwiseEngine {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes hideLoaderSequence {
+  0%, 85% {
+    opacity: 1;
+    pointer-events: all;
   }
-
-  .top-section{
-    padding:25px;
+  100% {
+    opacity: 0;
+    pointer-events: none;
   }
-
-  .format-grid{
-    grid-template-columns:1fr;
-  }
-
-  .main-title{
-    font-size:28px;
-  }
-
 }

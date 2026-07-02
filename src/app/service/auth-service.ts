@@ -1,27 +1,38 @@
-import { Injectable } from '@angular/core';
-import { RedirectCommand } from '@angular/router';
+import { Injectable, signal } from '@angular/core';
 
 @Injectable({
   providedIn: 'root',
 })
 export class AuthService {
-  private apiUrl = 'https://localhost:7053/api/Login';
 
-  // 🔥 Redirect to backend OAuth
-  loginWithGoogle() {
-    window.location.href = `${this.apiUrl}/login`;
-    console.log(window.location.href);
-   
+  private apiUrl = 'https://localhost:7053/api/Login';
+  
+  CurrentEmail = signal<string>('');
+
+  constructor() {
+    const user = JSON.parse(
+      localStorage.getItem('user') || '{}'
+    );
+
+    if (user?.email) {
+      this.CurrentEmail.set(user.email);
+    }
   }
 
-  // ✅ Check if user is logged in (cookie-based)
+  loginWithGoogle() {
+    window.location.href = `${this.apiUrl}/login`;
+  }
+
   isLoggedIn(): boolean {
     return !!localStorage.getItem('user');
   }
 
-  // ✅ Save user data
   setUser(user: any) {
     localStorage.setItem('user', JSON.stringify(user));
+
+    if (user?.email) {
+      this.CurrentEmail.set(user.email);
+    }
   }
 
   getUser() {
@@ -30,6 +41,6 @@ export class AuthService {
 
   logout() {
     localStorage.removeItem('user');
-
+    this.CurrentEmail.set('');
   }
 }

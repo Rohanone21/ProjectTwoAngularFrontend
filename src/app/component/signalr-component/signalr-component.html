@@ -1,0 +1,125 @@
+<div class="chat-wrapper">
+
+<div class="notification-panel">
+
+<h3>
+
+🔔 Notifications
+
+</h3>
+
+@for(
+n of notifyService.notifications;
+track $index
+)
+{
+
+<div class="notify-box">
+
+<b>
+
+{{n.sender}}
+
+</b>
+
+→
+
+{{n.receiver}}
+
+<br>
+
+{{n.text}}
+
+</div>
+
+}
+
+</div>
+
+
+<div class="chat-header">
+
+<h2>
+
+ Chat
+
+</h2>
+
+</div>
+
+
+<div
+class="chat-body"
+#chatBody
+>
+
+@for(
+msg of messages;
+track $index
+)
+{
+
+<div
+
+class="message-row"
+
+[class.student]="
+msg.user===user
+"
+
+[class.tutor]="
+msg.user!==user
+"
+
+>
+
+<div class="bubble">
+
+<div>
+
+{{msg.message}}
+
+</div>
+
+<small>
+
+{{msg.time}}
+
+</small>
+
+</div>
+
+</div>
+
+}
+
+</div>
+
+
+<div class="chat-footer">
+
+<input
+
+type="text"
+
+[(ngModel)]="message"
+
+placeholder="Enter message"
+
+(keyup.enter)="sendMessage()"
+
+>
+
+<button
+
+(click)="sendMessage()"
+
+>
+
+Send
+
+</button>
+
+</div>
+
+</div>

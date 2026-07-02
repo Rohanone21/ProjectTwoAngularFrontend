@@ -1,282 +1,136 @@
+@defer (on timer(2s)) {
 <div class="compiler-layout">
 
-  <!-- LEFT SIDE -->
+  <div #clickLoader class="click-loader-overlay">
+    <div class="loader-inner-container">
+      <div class="spinner"></div>
+      <div class="loading-text">Executing Code Sandbox Engine...</div>
+      <div class="loading-desc">Allocating computational processes, compiling target modules, and preparing sample test assertion validations...</div>
+    </div>
+  </div>
 
   <div class="problem-panel">
-
     @if (courseservice.SelectedCodingQuestion(); as code) {
-
       <div class="problem-header">
-
         <div>
-
           <h1>{{ code.title }}</h1>
-
-          <span class="difficulty">
-            Medium
-          </span>
-
+          <span class="difficulty">Medium</span>
         </div>
-
       </div>
 
       <div class="problem-body">
-
-        <!-- DESCRIPTION -->
-
         <section class="section-card">
-
           <h2>📝 Problem Statement</h2>
-
-          <p>
-            {{ code.problemStatement }}
-          </p>
-
+          <p>{{ code.problemStatement }}</p>
         </section>
-
-        <!-- INPUT OUTPUT -->
 
         <div class="io-grid">
-
           <section class="section-card">
-
             <h2>📥 Input Format</h2>
-
-            <p>
-              {{ code.inputFormat }}
-            </p>
-
+            <p>{{ code.inputFormat }}</p>
           </section>
 
           <section class="section-card">
-
             <h2>📤 Output Format</h2>
-
-            <p>
-              {{ code.outputFormat }}
-            </p>
-
+            <p>{{ code.outputFormat }}</p>
           </section>
-
         </div>
 
-        <!-- SAMPLE INPUT -->
-
         <section class="section-card">
-
           <h2>🧪 Sample Inputs</h2>
-
           @for (input of code.sampleInputs; track $index) {
-
-            <pre class="sample-box">
-Input {{$index + 1}}
-
-{{ input }}
-            </pre>
-
+            <pre class="sample-box">Input {{$index + 1}}<br><br>{{ input }}</pre>
           }
-
         </section>
-
-        <!-- SAMPLE OUTPUT -->
 
         <section class="section-card">
-
           <h2>✅ Sample Outputs</h2>
-
           @for (output of code.sampleOutputs; track $index) {
-
-            <pre class="sample-box output-box">
-Output {{$index + 1}}
-
-{{ output }}
-            </pre>
-
+            <pre class="sample-box output-box">Output {{$index + 1}}<br><br>{{ output }}</pre>
           }
-
         </section>
-
       </div>
-
     }
-
   </div>
 
-  <!-- RIGHT SIDE -->
-
   <div class="editor-panel">
-
-    <!-- TOP BAR -->
-
     <div class="editor-header">
-
       <div class="language-box">
-
         <label>Language</label>
-
-        <select
-          (change)="codingservice.Language.set($any($event.target).value)">
-
-          <option value="">
-            Select Language
-          </option>
-
-          <option value="c++">
-            C++
-          </option>
-
-          <option value="java">
-            Java
-          </option>
-
-          <option value="python">
-            Python
-          </option>
-
+        <select (change)="codingservice.Language.set($any($event.target).value)">
+          <option value="">Select Language</option>
+          <option value="c++">C++</option>
+          <option value="java">Java</option>
+          <option value="python">Python</option>
         </select>
-
       </div>
-
-      <button
-        class="reset-btn"
-        (click)="codingservice.Reset()">
-
-        Reset
-
-      </button>
-
+      <button class="reset-btn" (click)="codingservice.Reset()">Reset</button>
     </div>
-
-    <!-- CODE EDITOR -->
 
     <div class="editor-wrapper">
-
       <textarea
-
         class="code-editor"
-
         spellcheck="false"
-
         placeholder="// Write your code here..."
-
         (input)="codingservice.Code.set($any($event.target).value)">
-
       </textarea>
-
     </div>
-
-    <!-- ACTION BUTTONS -->
 
     <div class="action-buttons">
-
-      <button
-        class="run-btn"
-        (click)="ShowAnswer()">
-
+      <button class="run-btn" (click)="ShowAnswer(); clickLoader.classList.add('run-loading')">
         ▶ Run Code
-
       </button>
-
-    
-
     </div>
 
-    <!-- RESULTS -->
-
     @if (codingservice.CodeAnswer().length > 0) {
-
       <div class="result-section">
-
-        @for (
-          result of codingservice.CodeAnswer();
-          track $index
-        ) {
-
-          <div
-            class="result-card"
-
-            [class.success]="result.isCorrect"
-
-            [class.fail]="!result.isCorrect">
-
+        @for (result of codingservice.CodeAnswer(); track $index) {
+          <div class="result-card" [class.success]="result.isCorrect" [class.fail]="!result.isCorrect">
             <div class="status-row">
-
               <div>
-
-                <h3>
-
-                  {{
-                    result.isCorrect
-                    ? '✅ Accepted'
-                    : '❌ Wrong Answer'
-                  }}
-
-                </h3>
-
-                <p>
-                  Score: {{ result.marks }}
-                </p>
-
+                <h3>{{ result.isCorrect ? '✅ Accepted' : '❌ Wrong Answer' }}</h3>
+                <p>Score: {{ result.marks }}</p>
               </div>
-
             </div>
 
             <div class="result-grid">
-
               <div class="result-box">
-
                 <h4>Your Output</h4>
-
                 <pre>{{ result.output }}</pre>
-
               </div>
-
               <div class="result-box">
-
                 <h4>Expected Output</h4>
-
                 <pre>{{ result.expectedOutput }}</pre>
-
               </div>
-
             </div>
 
             @if (result.errors.length > 0) {
-
               <div class="error-section">
-
                 <h4>Compiler Errors</h4>
-
                 @for (err of result.errors; track $index) {
-
-                  <pre class="error-box">
-{{ err }}
-                  </pre>
-
+                  <pre class="error-box">{{ err }}</pre>
                 }
-
               </div>
-
             }
 
             <div class="feedback-box">
-
               <h4>Feedback</h4>
-
-              <p>
-                {{ result.feedback }}
-              </p>
-
+              <p>{{ result.feedback }}</p>
             </div>
-
           </div>
-
         }
-
       </div>
-
     }
-
   </div>
-
 </div>
+}
+
+@placeholder {
+<div class="page-initial-loader">
+  <div class="loader-inner-container">
+    <div class="spinner"></div>
+    <div class="loading-text">Loading Compiler Environment...</div>
+    <div class="loading-desc">Setting up algorithmic testing profiles, synchronizing text parameters, and isolating the execution sandbox grid...</div>
+  </div>
+</div>
+}

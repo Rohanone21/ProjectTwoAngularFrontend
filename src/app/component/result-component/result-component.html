@@ -1,0 +1,189 @@
+<div class="result-container">
+
+<h1>
+
+📊 Assessment Result Report
+
+</h1>
+
+@if(courseservice.SubmitAssementResult())
+{
+
+<div class="result-card">
+
+<div class="result-header">
+
+<h2>
+
+Assessment Analysis
+
+</h2>
+
+</div>
+
+
+<div class="score-section">
+
+<div class="score-box">
+
+<h3>
+
+MCQ Score
+
+</h3>
+
+<p>
+
+{{courseservice.SubmitAssementResult()?.mcqScore}}
+
+</p>
+
+</div>
+
+
+<div class="score-box">
+
+<h3>
+
+Coding Score
+
+</h3>
+
+<p>
+
+{{courseservice.SubmitAssementResult()?.codingScore}}
+
+</p>
+
+</div>
+
+
+<div class="score-box total">
+
+<h3>
+
+Total Score
+
+</h3>
+
+<p>
+
+{{courseservice.SubmitAssementResult()?.totalScore}}
+
+</p>
+
+</div>
+
+</div>
+
+
+<div class="analysis-section">
+
+<h3>
+
+📘 Analysis
+
+</h3>
+
+<p>
+
+{{courseservice.SubmitAssementResult()?.analysis}}
+
+</p>
+
+</div>
+
+
+<div class="strength-section">
+
+<h3>
+
+✅ Strengths
+
+</h3>
+
+<p>
+
+{{courseservice.SubmitAssementResult()?.strengths}}
+
+</p>
+
+</div>
+
+
+<div class="weakness-section">
+
+<h3>
+
+❌ Weaknesses
+
+</h3>
+
+<p>
+
+{{courseservice.SubmitAssementResult()?.weaknesses}}
+
+</p>
+
+</div>
+
+
+<div class="recommend-section">
+
+<h3>
+
+🚀 Recommendation
+
+</h3>
+
+<p>
+
+{{courseservice.SubmitAssementResult()?.recommendation}}
+
+</p>
+
+</div>
+
+
+@if(
+(courseservice.SubmitAssementResult()?.mcqScore ?? 0)>=50
+&&
+(courseservice.SubmitAssementResult()?.codingScore ?? 0)>=50
+)
+{
+
+<div class="status shortlisted">
+
+🏆Congratulation You have Passed the Assessment
+
+</div>
+
+}
+
+@else
+{
+
+<div class="status rejected">
+
+❌ Failed - Better Luck Next Time
+
+</div>
+
+}
+
+</div>
+
+}
+
+@else
+{
+
+<div class="empty-box">
+
+No Result Found
+
+</div>
+
+}
+
+</div>
